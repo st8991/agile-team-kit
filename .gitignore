@@ -1,0 +1,4 @@
+# Local installs and caches from the maintainer checks (scripts/check-kit.py,
+# tests/, .github/plugin-validate/). Nothing here ships with the plugin.
+node_modules/
+__pycache__/

@@ -60,7 +60,7 @@ the model from today's plan. Spawn agents directly from this session; agents do 
 other agents. Paste the current `team/CONVENTIONS.md` into every developer,
 devops-engineer, code-reviewer, specialist, qa-engineer and integrator prompt (ticket branches are cut from
 `develop`, which may not have the latest team files yet). If `team/GOVERNANCE.md`
-exists (the regulated-data-platform preset), paste it into the same prompts. That keeps the chain
+exists (the data presets add it), paste it into the same prompts. That keeps the chain
 of command one level deep and reliable.
 
 ## Git model

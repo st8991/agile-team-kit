@@ -1,0 +1,8 @@
+{
+  "name": "plugin-validate",
+  "private": true,
+  "description": "Pins the Claude Code CLI that CI uses for `claude plugin validate .` (no sign-in needed). Bump the version and regenerate the lock in a PR.",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.357"
+  }
+}

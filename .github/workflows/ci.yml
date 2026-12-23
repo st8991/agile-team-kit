@@ -1,0 +1,90 @@
+# Self-checks for the development-company plugin. The same commands run
+# locally; see maintainers/RELEASING.md.
+#
+#   kit-checks       python3 scripts/check-kit.py  (JSON, shell, Python syntax,
+#                    frontmatter, SKILLS.md registry, relative links, doc counts,
+#                    manifest, version and CHANGELOG entry)
+#                    python3 tests/test_presets.py (setup templates and presets)
+#   plugin-validate  claude plugin validate .  (pinned CLI; needs no sign-in)
+#
+# No secrets are used. Fork pull requests get a read-only token, which is all
+# these jobs need.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  kit-checks:
+    name: Kit checks and preset tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          # Full history, so a pull request can compare plugin.json with its base.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Make sure shellcheck is installed
+        run: |
+          if ! command -v shellcheck >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends shellcheck
+          fi
+          shellcheck --version
+
+      - name: Kit checks
+        env:
+          # Only set on pull_request events; passed through env, never inlined.
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "${BASE_REF}" ]; then
+            python3 scripts/check-kit.py --require-shellcheck --base "origin/${BASE_REF}"
+          else
+            python3 scripts/check-kit.py --require-shellcheck
+          fi
+
+      - name: Preset overlay tests
+        run: python3 tests/test_presets.py
+
+  plugin-validate:
+    name: claude plugin validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Claude Code CLI from the lockfile
+        # Version and sha512 integrity of every package are in
+        # .github/plugin-validate/package-lock.json.
+        run: npm ci --prefix .github/plugin-validate --no-audit --no-fund
+
+      - name: Validate the plugin and marketplace manifests
+        env:
+          DISABLE_TELEMETRY: "1"
+          DISABLE_AUTOUPDATER: "1"
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+        run: |
+          # An empty home: no account, no settings, no credentials.
+          HOME="$(mktemp -d)"
+          export HOME
+          .github/plugin-validate/node_modules/.bin/claude plugin validate .

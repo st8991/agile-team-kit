@@ -54,15 +54,17 @@ the owner already has. The source is
 2. **Pick a preset.** Presets live in
    `${CLAUDE_PLUGIN_ROOT}/skills/development-company/templates/presets/`; each has a
    `PRESET.md` that says what it is for. List them and ask the owner whether one
-   fits, recommending none unless the product clearly matches. Today there is one:
+   fits, recommending none unless the product clearly matches. There are four:
    `regulated-data-platform`, for products that handle personal or regulated data
-   (health-plan eligibility and claims, benefits, payroll). With a preset picked,
-   the files under the preset's folder (other than `PRESET.md`) take the place of
-   the base template files with the same path in step 3, and its new files are
-   copied too; after copying, write `Preset: <name>` under "Team settings" in
-   `team/CONVENTIONS.md`; and in step 4 offer the starters in its `PRESET.md` as
-   the default answers. A preset never adds agents or hooks and never changes the
-   guardrails.
+   (health-plan eligibility and claims, benefits, payroll); `data-pipeline`, for
+   batch or streaming lakehouse pipelines; `ml-platform`, for model training,
+   tuning, compression, selection and serving; and `web-app`. Apply one at most.
+   With a preset picked, the files under the preset's folder (other than
+   `PRESET.md`) take the place of the base template files with the same path in
+   step 3, and its new files are copied too; after copying, write
+   `Preset: <name>` under "Team settings" in `team/CONVENTIONS.md`; and in step 4
+   offer the starters in its `PRESET.md` as the default answers. A preset never
+   adds agents or hooks and never changes the guardrails.
 3. **Copy the templates.** List every file under the template folder. For each one:
    - The path doesn't exist in the repo → copy it.
    - `CLAUDE.md` exists → **merge, never overwrite.** Keep the owner's content.
@@ -93,6 +95,8 @@ the owner already has. The source is
      regulations, sources, who may see personal data, retention,
      de-identification standard, where data may live, compute). Never guess
      these; a skipped one stays `<…>` and becomes a question for the owner.
+   - With any other preset, the questions in its `PRESET.md` "Setup questions"
+     section, written where each one says, on the same never-guess rule.
 5. **Show the result:** files created, merged and skipped, then `git status`.
 6. **Commit only with the owner's go-ahead.** Offer two choices: a branch
    `chore/development-company-setup` with a pull request to `main` (recommended), or a
