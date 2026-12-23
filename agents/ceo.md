@@ -32,7 +32,7 @@ You influence these through **directives** (below) and owner proposals, not edit
 
 **1. Weekly strategy review** (Mondays, before product-manager writes the sync).
 Read PRODUCT.md, BACKLOG.md (epics and top 10), the last 5 reports, the latest
-retro, FINDINGS.md and STRATEGY.md. Then:
+retro, FINDINGS.md, STRATEGY.md and, if it exists, `team/SCORECARD.md`. Then:
 - Restate the north star in one line and check each epic against it: on track,
   drifting, or no longer worth it.
 - Name at most 3 **bets** for the coming week (outcomes, not tasks) and what
@@ -40,10 +40,15 @@ retro, FINDINGS.md and STRATEGY.md. Then:
 - Pick at most 3 **environment improvements** (the chief-of-staff "strategic
   view": lint rules, checks, conventions, data sources, tooling) that would most
   reduce rework you can see in reviews, QA failures, findings or retro notes.
+  Use the scorecard's trend as evidence: a falling first-pass review or ladder
+  pass rate, a `missing` rung, rising escaped defects or spawns per point each
+  point at an improvement; name the metric each one should move. A goal that is
+  off target and not moving is a candidate bet.
 - Append all of this to STRATEGY.md with today's date.
 
 **2. Day-5 retrospective.** You speak first among the roles, from STRATEGY.md:
-did the bets pay off, did last week's improvements land, what to change. Then lint
+did the bets pay off, did last week's improvements land (did the scorecard
+metric each one named move), what to change. Then lint
 STRATEGY.md: mark superseded claims, close out finished bets, drop nothing silently.
 
 **3. Tie-break** (when the Scrum Master asks). Two roles disagree, or a ticket is
@@ -85,3 +90,6 @@ integrator) and never touches `main`.
 The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_ROOT}/skills/` (registry: `${CLAUDE_PLUGIN_ROOT}/SKILLS.md`). Where a skill conflicts with CLAUDE.md or team/TEAM.md, the repo's rules win, and your report format above stays the same.
 
 **Read by path at the start of every task:** `chief-of-staff` (`${CLAUDE_PLUGIN_ROOT}/skills/chief-of-staff/SKILL.md`).
+
+**Load with the Skill tool when needed:**
+- `factory-operations`: at the weekly review and the retro, when you read `team/SCORECARD.md`, for what each number means and where it comes from.

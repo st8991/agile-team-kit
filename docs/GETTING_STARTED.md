@@ -170,6 +170,26 @@ newer templates changed and pick what to take, as a PR to your `main`.
 Found something that should change in the plugin itself? Open an issue here; see
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+## 11. Running several products (the factory)
+
+If you run the team on more than one product, a headquarters repo lets you see
+them as one business. Make a private repo (for example `factory-hq`), open it in
+Claude Code and type `/development-company factory`. The first time, it copies
+`factory/` (FACTORY.md, INTAKE.md, SCORECARD.md and a reports folder) and the
+guardrails, and asks for your mission and each product's repo, preset, priority
+and factory share (runs a week and lanes). After that, the same command, by hand
+or weekly on a schedule, reads every product's team files, updates the factory
+scorecard and writes `factory/reports/YYYY-MM-DD.md`, which leads with the
+decisions only you can make.
+
+It never writes to a product repo. To act on its advice you use each product's
+normal flow: paste a routed request into that product's `team/INBOX.md`, or
+copy a new factory share into its `team/CONVENTIONS.md` "Team settings". Each
+product measures itself in `team/SCORECARD.md` at the end of every sprint;
+products set up before the scorecard existed get it with
+`/development-company templates`. The `factory-operations` skill defines every
+number and where it comes from.
+
 ## Removing it
 
 Uninstall the plugin (`/plugin`), then delete `.cc-safety-net/`, the
