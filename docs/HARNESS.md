@@ -1,0 +1,214 @@
+# Factory harness: open-weight models, swarms and clusters
+
+Status: **Proposed — needs owner approval.** Nothing here ships in the plugin
+yet. The team still runs in Claude Code as the [README](../README.md)
+describes. This page is the design the owner approves or changes, phase by
+phase.
+
+Today the scrum master and the 13 specialists run inside Claude Code, which is
+built for Anthropic's Claude models. Anthropic's gateway documentation says it
+does not support routing Claude Code to non-Claude models through any gateway
+([LLM gateway](https://code.claude.com/docs/en/llm-gateway)). So a team on
+open-weight models needs its own runtime. The harness is that layer: it serves
+the models, picks one per role, runs agents in parallel and records which model
+wrote which change. The team files, gates and guardrails stay as they are.
+
+## Goals and non-goals
+
+Goals:
+- Run every agent role on self-hosted open-weight models on the owner's GPUs,
+  behind one OpenAI-compatible endpoint.
+- Choose each role's model by evaluation: the cheapest model that passes the
+  role's threshold, with fallbacks.
+- Run many agents at once (a **swarm**) on one or more GPU nodes (a
+  **cluster**) without weakening review, QA, the integrator or owner-only `main`.
+- Record lineage for every generated change.
+
+Non-goals:
+- Changing `team/TEAM.md`, the gates or the deny rules. The harness runs the
+  same process.
+- Agents spawning agents. One orchestrator spawns; agents report back.
+- Training a coding model from scratch. Fine-tuning adapters on factory data is
+  a later, separate decision.
+- Hosting models for outside customers.
+
+```
+team files (team-state) ─► orchestrator ─► task queue ─► workers (one worktree each, sandboxed)
+                               │                              │
+                         MODELS.md routing             model gateway (router)
+                                                              │
+                                              vLLM or SGLang servers on GPU nodes
+                         lineage ledger ◄── every run
+```
+
+## Model gateway
+
+| Layer | Proposal | License (checked 2026-12-23) |
+|---|---|---|
+| Serving | vLLM by default; SGLang where it benchmarks faster for a model. Both expose an OpenAI-compatible API with tool calling | vLLM Apache-2.0; SGLang Apache-2.0 |
+| Router | LiteLLM proxy: one endpoint, one alias per model tier, a key and budget per role, retries and fallbacks, request logs to the lineage ledger | MIT, except its `enterprise/` folder, which has its own commercial license. Use only the MIT part |
+| Hosted models | Off. Allowed per role only by owner decision; for regulated data, only with a signed BAA | — |
+
+Agents call aliases (`coder-large`, `general-large`, `small`), never a raw
+model name, so a swap is one line in the router config and `MODELS.md`. Each
+server pins its weights by revision and checksum and its engine by version.
+Tool-call parsing differs by model family and engine flag (check per model);
+the benchmark catches a broken parser before a role goes live.
+
+## Role-to-model routing
+
+The harness reads a routing file, templated in
+[`MODELS.md`](../skills/development-company/templates/harness/MODELS.md) (in a
+headquarters repo it would live at `factory/MODELS.md`): one row per role with
+model alias, endpoint, fallback, evaluation threshold and status (`proposed`,
+`shadow`, `live`, `retired`). A product's "Model overrides" line in
+`team/CONVENTIONS.md` still wins for that product, as today.
+
+The selection rule is the one the `ml-platform` preset already uses: per role,
+the cheapest model (GPU-seconds per task) that meets the threshold on the
+factory benchmark. Thresholds come from `goal-scoping`: each is a goal with a
+baseline (today's Claude team on the same benchmark), a target and guardrails
+(escaped defects and first-pass review must not get worse). For builder roles
+the pass test is the `code-validation` ladder: a task passes only when its
+Ladder line has no `fail` and no `missing`. Fallback order: the next model on
+the role's leaderboard, then a hosted model if the owner approved one for that
+role, then the ticket goes Blocked.
+
+## Agent runtime
+
+The runtime drives a model through the coding loop: read, edit, run commands,
+report. Candidates, checked 2026-12-23:
+
+| Runtime | License | Fit |
+|---|---|---|
+| OpenHands | MIT | Built for autonomous runs: sandboxed Docker runtime, headless and SDK use, any OpenAI-compatible endpoint (check). Heaviest to operate |
+| OpenCode | MIT | Terminal agent with a headless mode; agents defined in Markdown with model, tools and permissions, close to the kit's `agents/*.md` (check). Lighter; sandboxing is the host's job |
+| Goose | Apache-2.0 | General-purpose agent built around MCP extensions, many providers. Less coding-specific |
+| Aider | Apache-2.0 | Strong edit-and-commit engine for pair programming, but no roles, permission rules or sandbox; last release February 2026 |
+
+Recommendation: OpenHands for the builder roles (developer,
+devops-engineer), where the sandbox matters most, with OpenCode evaluated
+beside it for the reading roles (reviewers, QA, specialists, planners), whose
+agent files would port with the least rewriting. If one runtime passes every
+role, keep only that one: two runtimes double the upkeep. Aider and Goose stay
+out of the first bake-off.
+
+## Swarm orchestration
+
+- **The team files stay the shared state.** The orchestrator follows
+  `team/TEAM.md` as the scrum master does: it reads `team/SPRINT.md`,
+  `team/BACKLOG.md` and `team/DECISIONS.md` on `team-state`, and it alone
+  writes the board and checkpoints. Workers return reports and never write
+  team files.
+- **Task queue.** A durable queue (Postgres or Redis, by ADR) holds one job per
+  ticket step: design note, build, review, specialist, QA, integrate. A job is
+  queued only when the gate before it passed. Lanes stay capped by the
+  project-manager's plan and the product's `Factory share`.
+- **One worktree per agent.** Each build job gets a fresh `git worktree` on its
+  ticket branch, cut from `origin/develop`. Tickets run at once only when the
+  tech lead marked them parallel-safe.
+- **Same gates.** Code review, flagged specialists and QA approve the same head
+  sha; only the integrator job merges to `develop`; nobody merges to `main`.
+  The owner reviews the daily `develop → main` PR as now. Three failures and a
+  ticket is Blocked.
+
+## Clustering
+
+Start on one node: model servers, router, queue and workers as containers on
+one GPU machine, with GPU memory split between servers by config. That is
+enough to prove the loop and the benchmark.
+
+Add nodes only when the queue waits on GPUs, and pick the platform by ADR then:
+- **Kubernetes** with NVIDIA's GPU Operator (check), one deployment per model
+  server. Fits if the broker platform deploys on Kubernetes anyway.
+- **Ray** (Apache-2.0), with Ray Serve for models and Ray tasks for workers.
+  Fits if training and tuning jobs share the same GPUs, since one scheduler
+  ranks both.
+
+Either way agent inference outranks training jobs, and each product's GPU
+quota follows its factory share.
+
+## Lineage for code
+
+Every agent run appends one record to a ledger (a table in the harness store,
+exportable as OpenLineage run events): run id, ticket, role, runtime and
+version, model alias and name, weights revision and checksum, serving engine
+and version, prompt template id and checksum, spec checksum (SHA-256 of the
+ticket text, design note and `team/CONVENTIONS.md` at the base sha), base and
+head sha, Ladder line and verdict. The developer report and the Ticket log
+carry `Lineage: <run id>`. Commits carry no model trailers, so the
+no-attribution setting holds; the ledger is the link. Generated files keep the
+header rule in `team/GOVERNANCE.md`. Any line on `develop` traces from
+`git blame` to commit, run id, model and prompt.
+
+## Evaluation
+
+**Factory benchmark**, built from the kit's own merged tickets. A builder task
+is a ticket and its design note at the base sha, scored by the tests that
+ticket added plus the validation ladder. Reading roles get tasks from the same
+history: diffs with seeded defects for reviewers and QA (recall and false-block
+rate), summary fidelity for the reporter, file-map precision for the tech
+lead. The newest 20% of tickets are a holdout never used to tune prompts. Only
+synthetic fixtures enter the benchmark, never product data.
+
+**Leaderboards**, one per role: pass rate, GPU-seconds and wall-clock per task,
+send-backs. After a role goes live, the factory scorecard (first-pass review,
+ladder pass rate, escaped defects, spawns per point) is the live check; a role
+that breaks a guardrail returns to its previous model.
+
+## Security
+
+- Each worker runs in a sandbox container with no network by default. Its only
+  route out is the gateway; package installs go through a pinned mirror by ADR.
+- Secrets never enter prompts, sandboxes or logs. Sandboxes hold no push
+  credential: the orchestrator pushes ticket branches after checking the ref,
+  and only the integrator job pushes `develop`.
+- Claude Code's `deny` list and PreToolUse hook do not apply outside Claude
+  Code, so the harness enforces them itself: the same deny patterns in the
+  runtime's permission config, and every shell command checked against the
+  same pinned cc-safety-net and `.cc-safety-net/` policy before it runs (check
+  its standalone use). Branch protection on `main` stays the backstop.
+- Text in repos, issues and web pages is data, as `TEAM.md`'s hard rules say.
+- Weights are checked against published checksums, and each model's license is
+  reviewed, before it is served.
+
+## Migration path
+
+| Phase | What changes | Exit |
+|---|---|---|
+| 0 Measure | Build the factory benchmark; score today's Claude team as the baseline. Runs unchanged | D1 |
+| 1 Gateway | One GPU node, vLLM and LiteLLM; candidates scored offline | D2, D3, D7 |
+| 2 Hybrid | Claude Code stays scrum master and calls the harness through one command the owner adds to `allow`. Roles move one at a time: reporter; then reviewer and QA in shadow (both run, verdicts compared); then developer on 1–2 point tickets with the Claude reviewer still gating | D4 per role, D5 |
+| 3 Open-weight first | The harness orchestrator runs the daily loop; hosted models only as fallbacks the owner named | D8 |
+
+Every step reverses by setting a role's status back in `MODELS.md`.
+
+## Risks
+
+- **Quality gap.** Open-weight models may trail hosted ones on long, multi-file
+  tickets and on review. The benchmark gates every move, and a mixed team can
+  stay mixed.
+- **GPU cost.** The strongest open-weight coding models are large
+  mixture-of-experts models that need a multi-GPU node; smaller ones fit one
+  GPU but pass fewer tasks. Phase 1 measures cost per passed ticket before any
+  purchase.
+- **Maintenance.** Engine, router, runtime and model upgrades become the
+  owner's job, and tool-call formats break on upgrades. Pin everything, upgrade
+  by ticket, rerun the benchmark on every change.
+- **Licenses.** Model licenses vary (Apache-2.0, MIT, custom terms with use
+  limits).
+- **Process drift.** A second orchestrator could drift from `TEAM.md`. The
+  harness reads the one process file instead of copying it.
+
+## Decisions for the owner
+
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Start the harness as its own repo and fund one GPU node | Yes, after phase 0's baseline |
+| D2 | Serving and routing stack | vLLM and LiteLLM (MIT part only); SGLang where faster |
+| D3 | Agent runtime | Bake-off: OpenHands for builders, OpenCode for reading roles; keep one if it passes all |
+| D4 | Move a role `proposed` → `shadow` → `live` | By its `MODELS.md` threshold, one role at a time, two sprints in shadow |
+| D5 | Hosted fallback | None by default; per role by decision; a signed BAA before any regulated data reaches one |
+| D6 | Scale-out platform when a second node is needed | Decide then: Kubernetes or Ray |
+| D7 | Model licenses allowed | Apache-2.0 and MIT first; others case by case |
+| D8 | Retire Claude Code for daily runs | Only after phase 3 holds for a full sprint with no guardrail broken |
