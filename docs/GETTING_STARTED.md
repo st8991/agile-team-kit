@@ -43,7 +43,7 @@ Install the plugin one of two ways:
   /plugin marketplace add st8991/agile-team-kit
   /plugin install development-company@development-company
   ```
-  When it asks for a scope, **project** is the tidy choice: the team's 42 skills
+  When it asks for a scope, **project** is the tidy choice: the team's 49 skills
   then only load in this repo. User scope works too.
 
 The safety hook stays inactive in repos that weren't set up. Then, in Claude Code
@@ -52,6 +52,13 @@ at the root of your app's repo:
 ```
 /development-company setup
 ```
+
+Setup first asks whether a preset fits your product. Pick
+`regulated-data-platform` if the product handles personal or regulated data
+(health-plan eligibility and claims, benefits, payroll): you get a "Regulated
+data" section in `team/PRODUCT.md` to fill in, a `team/GOVERNANCE.md` that adds
+classification, lineage, reconciliation, audit and model gates to the
+Definition of Done, and a starter roadmap. Otherwise pick none.
 
 Setup copies `CLAUDE.md`, `.claude/settings.json`, `.cc-safety-net/` and `team/`
 into your repo. It never overwrites:

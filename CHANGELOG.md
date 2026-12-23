@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0 · 2026-12-23
+
+- New setup preset `regulated-data-platform`, for products that handle personal
+  or regulated data. `/development-company setup` now asks whether a preset
+  fits. The preset swaps in a `team/PRODUCT.md` with a "Regulated data" section,
+  adds `team/GOVERNANCE.md` (classification, data contracts, lineage,
+  control-total reconciliation, access and audit, model gates, generated code)
+  and offers a starter roadmap, conventions and first request.
+- `team/TEAM.md`: when `team/GOVERNANCE.md` exists, the scrum master pastes it
+  into the same prompts as the conventions, and its "Definition of Done
+  additions" join the Definition of Done. Projects without it are unchanged.
+- New own skill `health-insurance-data` (X12 834/837/835, NCPDP and carrier
+  extracts, canonical benefits model, reconciliation, synthetic fixtures), on
+  demand for tech-lead, developer and data-scientist.
+- tech-lead flags personal or regulated data for security and data, and gains a
+  short section on GPU stacks, CPU-path CI, model evaluation gates and generated
+  code. security-engineer and data-scientist gate the governance rules;
+  code-reviewer and developer check generated files and synthetic fixtures.
+- `team/CONVENTIONS.md` template gains a `Preset:` line and a GPU example. Run
+  `/development-company templates` to see the changes in an existing project.
+
 ## 0.2.1 · 2026-11-22
 
 The 2026-11-22 weekly skill update, rebased onto 0.2.0.

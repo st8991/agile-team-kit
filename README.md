@@ -106,6 +106,16 @@ If another command already uses the name, type `/development-company:development
 
 In a session they appear as `development-company:<role>`.
 
+## Presets
+
+Setup offers presets for kinds of product that need more than the base process.
+A preset swaps in fuller team files and offers starter answers; it never adds
+agents or hooks or loosens a guardrail.
+
+| Preset | For | Adds |
+|---|---|---|
+| `regulated-data-platform` | Products that handle personal or regulated data (health-plan eligibility and claims, benefits, payroll) | A "Regulated data" section in `team/PRODUCT.md`; `team/GOVERNANCE.md` with classification, data contracts, lineage, control-total reconciliation, access and audit, model gates and generated-code rules, and extra Definition of Done items; a starter roadmap. Pairs with the `health-insurance-data` skill |
+
 ## How a day works
 
 ```
@@ -124,9 +134,9 @@ copies into your repo so you and the retro can tune it per project.
 | In the plugin (updates with the plugin) | In your repo (yours, changes every run) |
 |---|---|
 | `agents/`: the 13 specialists | `team/`: process, backlog, sprint board, reports, retros |
-| `skills/`: the `/development-company` command and 48 team skills | `CLAUDE.md`: product rules and the code-quality standard |
+| `skills/`: the `/development-company` command and 49 team skills | `CLAUDE.md`: product rules and the code-quality standard |
 | `hooks/` + `scripts/`: the safety hook | `.claude/settings.json`: enables the plugin; permissions |
-| `skills/development-company/templates/`: what setup copies | `.cc-safety-net/`: the hook's policy and team rules |
+| `skills/development-company/templates/`: what setup copies, plus presets | `.cc-safety-net/`: the hook's policy and team rules |
 
 The safety hook only acts in repos that `/development-company setup` initialised (they have
 `.cc-safety-net/` or `team/TEAM.md`); it does nothing in your other projects.

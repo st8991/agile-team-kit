@@ -1,0 +1,41 @@
+# Product vision  (owner writes this — the team reads it every day)
+
+Time zone: <e.g. America/Chicago>   <!-- used for the Monday product sync -->
+
+## What this product is
+<!-- One or two sentences. -->
+
+## Who uses it
+<!-- Who, and what they're trying to get done. -->
+
+## What "good" looks like in the next month
+<!-- 3–5 concrete, checkable outcomes. -->
+
+## Must / must not
+- Must: <e.g. everything tested; no test touches the live internet>
+- Must not: <e.g. deploy anywhere public, add paid services, or spend money without asking me first>
+- Must not: put real personal or regulated data in the repo, tests, fixtures,
+  logs, issues or reports. Fixtures are synthetic.
+
+## Regulated data (owner decides; the team never assumes)
+<!-- The team reads this before any ticket that touches data. Leave `<…>` where
+you haven't decided: the product manager turns each one into a question for you. -->
+- **Data subjects:** <e.g. plan members and their dependants>
+- **Regulations and contracts:** <e.g. HIPAA (we act as a business associate), state privacy law, client agreements>
+- **Sources:** <e.g. carrier eligibility and claims files; the format each one sends; how files arrive>
+- **Who may see personal data:** <roles; everyone else sees de-identified data>
+- **Retention:** <how long raw files and loaded data are kept, and how they are deleted>
+- **De-identification standard:** <e.g. HIPAA Safe Harbor or expert determination, for analytics and model training>
+- **Where data may live:** <e.g. our cloud account in one region; never a developer laptop>
+- **Compute:** <e.g. CPU only for now / approved GPU machine: model, driver and CUDA version>
+
+## Tech constraints
+See CLAUDE.md "Decisions already made". Ask me before changing any of them.
+Data handling rules and the Definition of Done additions are in
+`team/GOVERNANCE.md`.
+
+---
+
+## Owner decisions log
+<!-- product-manager appends lasting decisions from INBOX and product syncs here:
+- YYYY-MM-DD · <decision> (source: INBOX / product-sync/YYYY-MM-DD.md) -->

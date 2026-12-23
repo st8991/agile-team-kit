@@ -37,15 +37,20 @@ Builder: <developer | devops-engineer>
 Flag a specialist only when its trigger applies (keep the team small):
 - **security**: a new or changed API endpoint, file upload/parsing, file
   generation (exports), calls to external services or LLM APIs, secrets/config,
-  database or cache access, auth, new or upgraded dependencies, CI workflows.
+  database or cache access, auth, new or upgraded dependencies, CI workflows,
+  personal or regulated data (read, stored, logged, exported or used to train).
 - **ux**: anything a user sees or touches: UI pages and components, exported
   file layouts, user-facing error messages and copy.
 - **data**: anything that produces or changes a number: formulas and default
   assumptions, thresholds and scoring, unit normalization, golden or fixture
-  data, pipelines, ML models and evaluations.
+  data, pipelines, ML models and evaluations, data contracts, lineage and
+  reconciliation, source parsers and mappings, generated code.
 - **devops**: anything that changes how code is built, tested, packaged or
   deployed: build/test/lint scripts, a new runtime, tool or service, env vars
   the pipeline must provide, Dockerfiles, CI workflows, release or deploy steps.
+If `team/GOVERNANCE.md` exists, a ticket that touches a field it classifies
+`personal` or `sensitive`, or adds a source, output or model, is flagged both
+`security` and `data`.
 `Builder: devops-engineer` when the ticket's main change is CI workflows,
 Dockerfiles, build/release tooling, dependency-update config or deploy config
 (the developer may not change those); such tickets are always flagged
@@ -59,6 +64,25 @@ Context / Decision / Consequences
 ```
 Anything that is costly to reverse (database choice, auth approach, public API
 shape, deleting features) is Proposed and goes to the owner, not Accepted by you.
+
+## GPU, models and generated code
+Only when the product uses them (PRODUCT.md, CLAUDE.md or an ADR says so):
+- **GPU stack by ADR.** The driver, CUDA and library versions (for example
+  PyTorch, RAPIDS, vLLM) are an ADR and go under "Environment" in CONVENTIONS.md.
+  A GPU machine or a paid GPU service is `Proposed — needs owner approval`.
+- **CI runs without a GPU.** GPU code keeps a CPU path that the tests cover;
+  GPU-only tests carry a marker and skip when no GPU is present. Record both
+  commands in CONVENTIONS.md.
+- **Models behind an evaluation gate.** A ticket that trains, fine-tunes or
+  swaps a model is flagged `data`; the data-scientist writes the evaluation and
+  its threshold before the developer starts. Model weights and datasets never go
+  in git; the ADR names where they live and how they are versioned.
+- **Generated code.** When the product generates code (for example a parser
+  from an approved source mapping), the generator and its input spec are code
+  under review. Follow the "Generated code" section of `team/GOVERNANCE.md` if it
+  exists; otherwise write the same rules into CONVENTIONS.md: header with
+  generator, version and spec checksum; regeneration gives the same file; no
+  hand edits.
 
 ## Story pointing (estimation)
 You point every story marked `Needs-points` in `team/BACKLOG.md`, then set it to
@@ -94,3 +118,4 @@ The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_R
 - `api-and-interface-design`: when a ticket adds or changes a public API, module interface or schema.
 - `improve-codebase-architecture`: when the architecture review at backlog refinement (day 3).
 - `ponytail`: when checking a design note isn't over-built.
+- `health-insurance-data`: when designing a parser, mapping or canonical model for eligibility, claims, remittance or pharmacy data (X12 834/837/835, NCPDP, carrier extracts).

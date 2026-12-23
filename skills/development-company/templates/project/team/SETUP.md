@@ -1,7 +1,7 @@
 # Setting up the autonomous agile team
 
 ## What's where
-The **development-company plugin** carries the team itself: 13 agents, 45 skills (each with
+The **development-company plugin** carries the team itself: 13 agents, 49 skills (each with
 its license), the `/development-company` command and the safety hook. Plugin updates bring
 new versions; the team never edits them.
 
@@ -20,6 +20,8 @@ team/                     The team's shared memory — lives in git
   product-sync/           ← YOU answer the Monday product sync here
   reviews/  retros/  sprints/  ux/  data/  security/
   DAILY_PROMPT.md         the text of the daily scheduled task
+  GOVERNANCE.md  governance/   only with the regulated-data-platform preset:
+                          data rules and extra Definition of Done items
 ```
 
 ## One-time setup
