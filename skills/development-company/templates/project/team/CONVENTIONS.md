@@ -45,3 +45,5 @@ editing agent files. The project-manager and Scrum Master read this section. -->
 - Max parallel lanes: 2          <!-- 1–3 -->
 - Model overrides: none          <!-- e.g. developer=haiku, qa=haiku to save usage -->
 - Preset: none                   <!-- set by setup, e.g. regulated-data-platform -->
+- Factory share: none            <!-- when you run several products: runs a week and max lanes from your
+                                     factory report, e.g. "3 runs/week (Mon, Wed, Fri), 1 lane" -->

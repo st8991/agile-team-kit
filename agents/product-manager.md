@@ -34,6 +34,11 @@ Product Owner: their word in `team/PRODUCT.md` and `team/INBOX.md` overrides you
    - [ ] ...
    Out of scope: <what this story does NOT include>
    ```
+   Two optional lines go right under the Epic line when they apply:
+   `Request: R-0xx` for an inbox item that carries a factory request id (keep
+   the id), and `Bug of: S-0xx` for a bug in behaviour that already merged to
+   develop (`Bug of: unknown` if you can't tell which story). The scorecard
+   counts escaped defects from the `Bug of:` lines.
 4. New stories start as `Needs-points`; the scrum master sends them to the tech
    lead for points after you return. You never set points yourself. A story pointed 8 or more must be split by you into smaller
    stories before it can be Ready. A story must be finishable by one developer in

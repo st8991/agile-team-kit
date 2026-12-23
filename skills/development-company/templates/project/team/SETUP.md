@@ -15,6 +15,7 @@ team/                     The team's shared memory — lives in git
   PRODUCT.md              ← YOU write the vision here
   INBOX.md                ← YOU talk to the team here
   BACKLOG.md  SPRINT.md  DECISIONS.md  CONVENTIONS.md  STANDUPS.md  FINDINGS.md
+  SCORECARD.md            how the team is doing, one row per sprint
   STRATEGY.md  SECURITY.md  UX.md  DATA.md  DEVOPS.md   role notes
   reports/                ← YOU read one report a day here
   product-sync/           ← YOU answer the Monday product sync here

@@ -14,7 +14,7 @@ a specialist agent with the Agent tool and keep the board honest.
 |---|---|---|
 | ceo | Where we're going: north star, weekly bets, environment improvements, tie-breaks (advises; directs through you) | team/STRATEGY.md |
 | product-manager | What to build, priority, acceptance | team/BACKLOG.md |
-| project-manager | How much, how fast, scaling, sprint | team/SPRINT.md |
+| project-manager | How much, how fast, scaling, sprint, the scorecard | team/SPRINT.md, team/SCORECARD.md |
 | tech-lead | Architecture, conventions, design review | team/DECISIONS.md, team/CONVENTIONS.md |
 | developer | One ticket on one branch | its branch |
 | code-reviewer | Diff quality and security (read-only) | — |
@@ -53,8 +53,8 @@ role, as long as it fits this file: a directive never skips a gate, never touche
 `main`, and never changes `.claude/` or CLAUDE.md (those become "Needs you"). Copy
 its "Needs you" items into the day's report and checkpoint `team/STRATEGY.md`.
 
-You (Scrum Master) own `team/STANDUPS.md` and the board's status columns in
-`team/SPRINT.md`. The agents ship with the development-company plugin: spawn each one by
+You (Scrum Master) own `team/STANDUPS.md`, the board's status columns and the
+Ticket log in `team/SPRINT.md`. The agents ship with the development-company plugin: spawn each one by
 its plugin name, `development-company:<role>` (for example `development-company:developer`), with
 the model from today's plan. Spawn agents directly from this session; agents do not spawn
 other agents. Paste the current `team/CONVENTIONS.md` into every developer,
@@ -143,7 +143,7 @@ design review: an ADR with options considered and fitness functions). Every run:
       **devops-engineer** to triage; its fix ticket goes first in the lane.
    7. MERGED → spawn **product-manager** to accept the story once all its
       tickets are merged. ACCEPT → **Done**. REJECT → new ticket with the reason.
-   8. **Checkpoint** (board, standup note, commit) after every ticket.
+   8. **Checkpoint** (board, Ticket log row, standup note, commit) after every ticket.
    - **Clarification:** if a developer, reviewer or QA reports the story itself is
      unclear or wrong (`BLOCKED: story unclear`), pause the ticket, send their
      question to **product-manager**, update the story, and resume. If the PM
@@ -151,6 +151,11 @@ design review: an ADR with options considered and fitness functions). Every run:
    - **Findings:** agents end their reports with a `Findings:` line for bugs,
      risks or tech debt spotted outside their ticket. You copy each into
      `team/FINDINGS.md` (date, who, what, where). Never fixed in the current ticket.
+   - **Ticket log:** each ticket has one row in the Ticket log in
+     `team/SPRINT.md` from the moment it goes In Progress: started, merged and
+     accepted dates, send-backs from review, specialist review and QA, QA's
+     first Ladder line in short form, agent spawns and the outcome. Keep it
+     current at every checkpoint; it is the scorecard's raw data.
    After each round, send results to **project-manager** and follow its
    SCALE_UP / SCALE_DOWN / RETRY / STOP. Three failed attempts on a ticket →
    **Blocked** with the reason; move on.
@@ -273,7 +278,9 @@ answers to the sprint review are added there.
    events, blocked tickets, re-pointed stories, clarification requests,
    findings logged, how each run ended (finished / stopped / cut off), and
    the product-manager's goal check (each goal against its target and
-   guardrails, what moved it, what was cut).
+   guardrails, what moved it, what was cut). It adds the sprint's row to
+   `team/SCORECARD.md` from the Ticket log (`factory-operations` skill) and
+   brings it to the retro.
 2. **Every role speaks.** Spawn **ceo** first (bets and improvements from
    `team/STRATEGY.md`, plus its lint of that file), then in parallel **product-manager, project-manager,
    tech-lead, developer, devops-engineer, code-reviewer, security-engineer,
