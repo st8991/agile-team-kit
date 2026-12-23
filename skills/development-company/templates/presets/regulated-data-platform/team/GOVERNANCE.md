@@ -15,7 +15,9 @@ Change them only through the owner or a retro action. -->
       from the seeded synthetic-data generator.
 - [ ] Every field the change reads, writes or exports has a row in
       "Classification", and every new source or output has a data contract.
-- [ ] Every step that writes data emits a lineage record (see "Lineage").
+- [ ] Every step that writes data emits column-level lineage, and a lineage
+      assertion test (validation ladder rung 5) proves every output column
+      traces to a source column (see "Lineage").
 - [ ] Every load reconciles to its source's control totals, and a mismatch
       quarantines the batch with a reason (see "Reconciliation").
 - [ ] Personal data does not appear in logs, errors, metric labels or test names.
@@ -43,12 +45,20 @@ control totals it carries, and what happens on a breaking change.
 |---|---|---|---|---|
 
 ## Lineage  (data-scientist)
-Every step that writes data records: the input ids (source file checksum and
-control number, or upstream dataset version), the transform's name and code
-version, the output dataset and row ids, the time, and the run id. A reader must
-be able to trace any output value back to the source record it came from, and
-forward from a source file to everything built on it.
-<!-- tech-lead records the lineage format and store in an ADR -->
+Lineage is the first-class requirement. Every step that writes data records:
+the input ids (source file checksum and control number, or upstream dataset
+version), the transform's name and code version, the output dataset and row
+ids, the time, the run id, and **column-level lineage**: for each output column,
+the source columns it comes from and how (copied, transformed, aggregated,
+constant). A reader must be able to trace any output value back to the source
+record it came from, and forward from a source file to everything built on it.
+- Indexes and models are outputs too: an index entry carries the source object
+  id and checksum; a tuned or compressed model records its parent model and the
+  versions of its training, calibration and evaluation data.
+- Each step has a lineage assertion test on synthetic fixtures: no output
+  column without lineage, no lineage naming a column the source contract lacks.
+<!-- tech-lead records the lineage format and store in an ADR; OpenLineage run
+events with the column-lineage facet are the default proposal -->
 
 ## Reconciliation  (data-scientist)
 "Data truth" means every load proves itself against its source before it counts.
@@ -79,9 +89,15 @@ forward from a source file to everything built on it.
 - A model change ships only if its evaluation report beats or matches the
   current model within the threshold below. Every model has a card in
   `team/DATA.md`: data, evaluation, limits, version.
+- **Selection:** each task has a leaderboard (accuracy, p50/p95 latency,
+  memory, cost per 1,000 records) on its frozen evaluation set; the cheapest
+  model that meets the threshold is selected, and the card says why.
+- **Tuning and compression:** a fine-tuned, quantized, pruned or distilled
+  model is a new candidate, evaluated against its parent on the same frozen
+  set, and must stay within the threshold; its lineage names the parent.
 
-| Model | Metric | Threshold | Frozen evaluation set (version) |
-|---|---|---|---|
+| Model | Task | Metric | Threshold | Frozen evaluation set (version) | Parent / method |
+|---|---|---|---|---|---|
 
 ## Generated code  (tech-lead)
 Code the product's own generators write (for example a source mapping turned

@@ -4,8 +4,24 @@ Ordered by priority within the roadmap. Only `Ready` stories can enter a sprint.
 Points are Fibonacci (1, 2, 3, 5; 8+ must be split) — see the anchors in
 the tech-lead agent (`agents/tech-lead.md` in the development-company plugin).
 
-| Epic | Stories | Points |
-|---|---|---|
+## Goals
+<!-- product-manager writes these with the goal-scoping skill. Targets the owner
+hasn't confirmed say `proposed`. North star comes from team/STRATEGY.md. -->
+North star: —
+
+| Id | Outcome | Metric (how measured) | Baseline | Target (by) | Guardrails | Status |
+|---|---|---|---|---|---|---|
+
+### Non-goals (MVP)
+<!-- - <what we are not doing> (revisit when <signal>) -->
+
+### Goal check log
+| Date | Sprint | Goal | Value | Target | Guardrails ok? | Evidence | Next step |
+|---|---|---|---|---|---|---|---|
+
+## Epics
+| Epic | Goal | Exit signal | Stories | Points |
+|---|---|---|---|---|
 
 ## Features
 A feature is Done when all its stories are Done.

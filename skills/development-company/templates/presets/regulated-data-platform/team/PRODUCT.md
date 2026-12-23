@@ -9,7 +9,9 @@ Time zone: <e.g. America/Chicago>   <!-- used for the Monday product sync -->
 <!-- Who, and what they're trying to get done. -->
 
 ## What "good" looks like in the next month
-<!-- 3–5 concrete, checkable outcomes. -->
+<!-- 3–5 concrete, checkable outcomes. Give a number where you can ("a new
+     carrier loads in under a day"): the product manager turns each into a goal
+     with a metric, baseline and target, and asks you to confirm the target. -->
 
 ## Must / must not
 - Must: <e.g. everything tested; no test touches the live internet>

@@ -20,6 +20,28 @@
   code-reviewer and developer check generated files and synthetic fixtures.
 - `team/CONVENTIONS.md` template gains a `Preset:` line and a GPU example. Run
   `/development-company templates` to see the changes in an existing project.
+- New own skill `code-validation`: an eight-rung validation ladder (format and
+  lint, type check, unit and property tests, contract and fitness-function
+  tests, lineage assertions, golden-data reconciliation, security scan,
+  reproducible build). Preloaded by developer, code-reviewer and qa-engineer;
+  developer and QA reports carry a `Ladder` line, the reviewer blocks on a
+  missing rung, and the Definition of Done requires it. CONVENTIONS.md gains a
+  "Validation ladder" section.
+- tech-lead runs an architecture design review: ADRs now list options
+  considered and fitness functions (measurable architecture checks), tracked
+  in a new "Fitness functions" table in DECISIONS.md and run as ladder rung 4.
+- New own skill `goal-scoping`: goals with metric, baseline, target and
+  guardrails, an MVP slice with non-goals, epics mapped to goals, and a
+  per-sprint optimization loop (measure, pick the highest-leverage step, cut
+  scope). product-manager owns a "Goals" section in BACKLOG.md and runs the
+  goal check at the sprint review; project-manager ties the sprint goal and
+  the retro to it; the product sync template gains a Goals table.
+- regulated-data-platform preset: the starter roadmap adds the product pillars
+  (incremental checksum-based indexing, workflow development, model tuning,
+  model selection with leaderboards, parameter compression) with column-level
+  lineage (OpenLineage by default) as the first-class requirement;
+  GOVERNANCE.md covers lineage for indexes and models, model selection and
+  compression.
 
 ## 0.2.1 · 2026-11-22
 

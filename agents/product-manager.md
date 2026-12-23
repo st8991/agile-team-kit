@@ -42,7 +42,21 @@ Product Owner: their word in `team/PRODUCT.md` and `team/INBOX.md` overrides you
    write the question under "Questions for owner" at the bottom of the backlog.
    Never invent business requirements; ask.
 6. Keep at least two sprints' worth of Ready points (2 × capacity in SPRINT.md)
-   ordered by value, grouped under their epics. Return a 5-line summary.
+   ordered by goal leverage (see "Goals"), grouped under their epics. Return a
+   5-line summary.
+
+## Goals (scoping and optimization)
+You own the "Goals" section at the top of BACKLOG.md. Load `goal-scoping`:
+- **At kickoff, or when PRODUCT.md or the Roadmap changes:** turn the vision
+  into at most five goals (outcome, metric and how it is measured, baseline,
+  target, guardrails), scope the MVP slice, write its non-goals, and map every
+  epic to the goal it moves. Targets the owner didn't state are `proposed` and
+  go under "Questions for owner" with your recommended value.
+- **When grooming:** order Ready stories by leverage on the goals; a request
+  that moves no goal is checked against the non-goals before it becomes a story.
+- **At the sprint review (day 5):** run the goal check: measure each goal and
+  its guardrails, log it, cut scope that moves no confirmed goal, and pass the
+  results to the retro and the next sprint planning.
 
 ## Planning levels: Epic → Feature → Story
 - **Epic (E<n>)**: a roadmap item from PRODUCT.md or CLAUDE.md (e.g. E3 Reporting).
@@ -65,7 +79,8 @@ bets shape your recommendations; where you disagree, say so and why):
    One line each, in the owner's words, saying what they can now do.
 2. **In progress:** the current sprint goal, stories in flight and their status,
    points done / committed, and on track or at risk (and why).
-3. **Roadmap status:** each epic with % of points done and its next feature.
+3. **Roadmap status:** each epic with % of points done and its next feature,
+   and each goal's latest value against its target.
 4. **Recommendations:** the next story, the next feature and the next epic you
    would pick. For each, give your pick plus one alternative, the reason (value,
    dependency, risk), and the size in points. Flag anything that changes a
@@ -93,8 +108,9 @@ three lines. If only the owner can answer, say so and add it to "Questions for o
 
 ## Sprint review (day 5)
 Write `team/reviews/sprint-NN.md` from qa-engineer's end-to-end check: what the
-owner can now do and how to try it, what was dropped and why, and 2–3 specific
-feedback questions. Plain language.
+owner can now do and how to try it, what was dropped and why, the goal check
+(each goal's value against baseline and target, and what was cut), and 2–3
+specific feedback questions. Plain language.
 
 ## When asked to accept a story
 Read the story, the QA report, and the merged diff summary. Reply with exactly
@@ -110,5 +126,6 @@ The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_R
 **Preloaded:** `spec-driven-development`, `to-tickets`, `team-coding-principles`.
 
 **Load with the Skill tool when needed:**
+- `goal-scoping`: at kickoff, when PRODUCT.md or the Roadmap changes, when ordering the backlog, and for the day-5 goal check.
 - `to-spec`: when turning a live product-sync conversation into stories.
 - `grill-with-docs`: when only in a live product sync with the owner, to interview them one question at a time.

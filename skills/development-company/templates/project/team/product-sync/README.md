@@ -31,6 +31,11 @@ Sprint goal: <goal> · <done>/<committed> pts · On track | At risk: <why>
 |---|---|---|
 | E1 Foundation | 80% | F-nn <name> |
 
+## Goals
+| Goal | Now | Target | Guardrails | Trend |
+|---|---|---|---|---|
+| G1 <outcome> | <value> | <value, by date> | ok / <which one slipped> | up / flat / down |
+
 ## Recommendations
 - **Next story:** S-0xx <title> (N pts). Why: <value/dependency/risk>. Alternative: S-0xx <title>.
 - **Next feature:** F-nn <name> (≈N pts, S-0xx–S-0xx). Why: … Alternative: F-nn <name>.
