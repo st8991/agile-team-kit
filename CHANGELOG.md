@@ -43,6 +43,41 @@
   GOVERNANCE.md covers lineage for indexes and models, model selection and
   compression.
 
+- Factory operating layer, for one owner running the team on several product
+  repos. New `/development-company factory` mode for a headquarters repo: the
+  first run copies `factory/` (FACTORY.md with mission, services and the
+  portfolio table; INTAKE.md with a request format and triage rules;
+  SCORECARD.md; a weekly report template) plus the guardrails; later runs read
+  every product's team files read-only, update the factory scorecard and
+  portfolio health, triage intake, have the project-manager propose each
+  product's share of the usage budget, and write a weekly report that leads
+  with the owner's decisions. It commits only to its own `factory-state`
+  branch and never writes to a product repo.
+- New `team/SCORECARD.md` template: one row per sprint, added by the
+  project-manager on day 5. New own skill `factory-operations` defines each
+  metric and its source. The reporter copies the scorecard's Latest lines into
+  the day-5 and Monday reports; the ceo uses its trend as evidence at the
+  weekly strategy review and retro.
+- `team/SPRINT.md` gains a Ticket log (dates, send-backs, first QA ladder,
+  agent spawns, outcome per ticket) that the scrum master keeps current at
+  every checkpoint; `team/TEAM.md` says so. product-manager stories can carry
+  `Request: R-0xx` and `Bug of: S-0xx` lines. `team/CONVENTIONS.md` "Team
+  settings" gains a `Factory share` line that caps the project-manager's lanes.
+- Three more setup presets: `data-pipeline` (batch and streaming lakehouse
+  pipelines: data contracts, column-level lineage, data-quality checks with
+  quarantine, idempotent backfills), `ml-platform` (evaluation-first model
+  training, adapter fine-tuning, parameter compression by quantization,
+  pruning and distillation, leaderboard-based model selection, serving with
+  rollback) and `web-app` (starter answers only). Presets with a "Setup
+  questions" section in `PRESET.md` now get those questions asked during setup.
+- The kit checks itself: `python3 scripts/check-kit.py` (JSON, shell, Python,
+  frontmatter, the SKILLS.md registry, relative links, doc counts, manifests,
+  semver with a CHANGELOG entry) and `python3 tests/test_presets.py`. A hardened
+  GitHub Actions workflow runs both and `claude plugin validate .` on every
+  pull request and push to `main`.
+- `maintainers/RELEASING.md`: semver rules, CHANGELOG format, release checks,
+  release steps and rollback.
+
 ## 0.2.1 · 2026-11-22
 
 The 2026-11-22 weekly skill update, rebased onto 0.2.0.

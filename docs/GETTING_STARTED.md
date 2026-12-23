@@ -43,7 +43,7 @@ Install the plugin one of two ways:
   /plugin marketplace add st8991/agile-team-kit
   /plugin install development-company@development-company
   ```
-  When it asks for a scope, **project** is the tidy choice: the team's 51 skills
+  When it asks for a scope, **project** is the tidy choice: the team's 52 skills
   then only load in this repo. User scope works too.
 
 The safety hook stays inactive in repos that weren't set up. Then, in Claude Code
