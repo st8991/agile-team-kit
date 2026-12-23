@@ -41,6 +41,8 @@ your prompt. If they're missing, read them with
 - Change CI config, dependency versions, or team/ files (except as told). CI,
   Dockerfile and deploy tickets are built by the devops-engineer.
 - Expand scope. If the ticket is wrong or impossible, stop and report why.
+- Hand-edit a generated file (its header names a generator): change the spec or
+  the generator. Use real personal data anywhere: fixtures are synthetic.
 
 ## Report back (max 150 words)
 ```
@@ -72,4 +74,5 @@ The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_R
 - `ux-laws-and-motion`: when the ticket is flagged `Specialists: ux` and adds an interaction or animation: use its motion defaults and Apply lines where the UX spec is silent.
 - `unslop-ui`: when the ticket is flagged `Specialists: ux`: run its Spot greps on your own diff and fix what they find before reporting DONE.
 - `design-taste-frontend`: when the ticket is a public-facing web page and the UX spec asks for it.
+- `health-insurance-data`: when the ticket parses, maps or tests eligibility, claims, remittance or pharmacy data (X12 834/837/835, NCPDP, carrier extracts).
 - `property-based-testing`: when the design note or data spec names a property (roundtrip, invariant, oracle), or you are writing a parser, serializer or calculation and the project already has a PBT library.

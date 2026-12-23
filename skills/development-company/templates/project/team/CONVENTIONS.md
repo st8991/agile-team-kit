@@ -6,7 +6,8 @@ uses. Developers, reviewers, specialists, QA and the integrator all follow it.
 ## Environment
 <!-- Tools the run needs and their versions, checked at every standup, e.g.
 - node 22.x, pnpm 9.x, uv 0.x, python 3.12
-- Optional: docker (needed from S-0xx), Playwright for UI review -->
+- Optional: docker (needed from S-0xx), Playwright for UI review
+- GPU (if approved): GPU model, driver and CUDA versions; GPU-only tests skip without one -->
 - Required by the development-company plugin's safety hook (`scripts/cc-safety-net.sh`): node 22+,
   openssl, and npm with registry access on a machine's first run.
 
@@ -31,3 +32,4 @@ Format: `T-0xx: <imperative summary>`
 editing agent files. The project-manager and Scrum Master read this section. -->
 - Max parallel lanes: 2          <!-- 1–3 -->
 - Model overrides: none          <!-- e.g. developer=haiku, qa=haiku to save usage -->
+- Preset: none                   <!-- set by setup, e.g. regulated-data-platform -->

@@ -1,0 +1,95 @@
+# Data governance  (from the regulated-data-platform preset)
+
+The team's rules for personal and regulated data: what each field is, who may
+see it, where it came from, whether the numbers are true, and how models and
+generated code are trusted. The owner sets the policy in `team/PRODUCT.md`
+("Regulated data"); this file is how the team applies it.
+
+Owners of each section are named in its heading. Everyone else reads it. The
+scrum master pastes this file into the same prompts as `team/CONVENTIONS.md`.
+
+## Definition of Done additions
+<!-- team/TEAM.md adds these to its Definition of Done while this file exists.
+Change them only through the owner or a retro action. -->
+- [ ] No real personal or regulated data anywhere in the diff: fixtures come
+      from the seeded synthetic-data generator.
+- [ ] Every field the change reads, writes or exports has a row in
+      "Classification", and every new source or output has a data contract.
+- [ ] Every step that writes data emits a lineage record (see "Lineage").
+- [ ] Every load reconciles to its source's control totals, and a mismatch
+      quarantines the batch with a reason (see "Reconciliation").
+- [ ] Personal data does not appear in logs, errors, metric labels or test names.
+- [ ] Access to personal data is limited to the roles in "Access,
+      de-identification and audit" and writes an audit record.
+- [ ] Model changes: an evaluation report against the current model on the
+      frozen evaluation set, and an updated model card (see "Models").
+- [ ] Generated code: follows "Generated code".
+
+## Classification  (security-engineer)
+One row per field, by canonical name. Classes: `public`, `internal`,
+`personal` (identifies a person), `sensitive` (health, financial, government
+identifiers). A ticket that touches a `personal` or `sensitive` field is
+flagged `security` and `data`.
+
+| Field (canonical) | Class | Source fields | Allowed uses | Masking in non-production | Retention |
+|---|---|---|---|---|---|
+
+## Data contracts  (data-scientist)
+One contract per source and per output, in `team/governance/contract-<name>.md`:
+schema and version, required fields, allowed values, keys, expected volume, the
+control totals it carries, and what happens on a breaking change.
+
+| Contract | Kind (source/output) | Version | File | Owner sign-off |
+|---|---|---|---|---|
+
+## Lineage  (data-scientist)
+Every step that writes data records: the input ids (source file checksum and
+control number, or upstream dataset version), the transform's name and code
+version, the output dataset and row ids, the time, and the run id. A reader must
+be able to trace any output value back to the source record it came from, and
+forward from a source file to everything built on it.
+<!-- tech-lead records the lineage format and store in an ADR -->
+
+## Reconciliation  (data-scientist)
+"Data truth" means every load proves itself against its source before it counts.
+- Compare record counts and amount sums with the source's own trailers or
+  manifest, per file and per batch.
+- A mismatch quarantines the batch with the reason; it is never loaded in part.
+- Replays start from the unchanged source file, so a fix can be proved.
+
+| Source | Control totals checked | Tolerance | Quarantine reason codes |
+|---|---|---|---|
+
+## Access, de-identification and audit  (security-engineer)
+- **Access:** roles that may read `personal` and `sensitive` fields, from the
+  owner's list in PRODUCT.md. Everyone else gets de-identified views.
+- **De-identification:** the owner's standard from PRODUCT.md, applied before
+  data reaches analytics, model training or any non-production copy.
+- **Audit:** every read of `personal` or `sensitive` data writes an append-only
+  audit record (who, what, when, why). Audit logging is never switched off to
+  make something pass.
+- **Secrets and keys:** encryption keys and credentials never in the repo, logs
+  or fixtures (team/SECURITY.md covers the rest).
+
+## Models  (data-scientist)
+- The evaluation, its frozen evaluation set and its pass threshold are written
+  before training starts, in `team/data/<story-id>.md`.
+- Training and evaluation data are de-identified unless the owner approved
+  otherwise in PRODUCT.md, and the model card says which.
+- A model change ships only if its evaluation report beats or matches the
+  current model within the threshold below. Every model has a card in
+  `team/DATA.md`: data, evaluation, limits, version.
+
+| Model | Metric | Threshold | Frozen evaluation set (version) |
+|---|---|---|---|
+
+## Generated code  (tech-lead)
+Code the product's own generators write (for example a source mapping turned
+into parser code) enters the repo only through a ticket, like any other code.
+- The generator and its input spec are committed; the generated file starts
+  with a header naming the generator, its version and the spec's checksum.
+- Running the generator again on the same spec gives the same file; the code
+  reviewer checks this.
+- Nobody edits a generated file by hand: change the spec or the generator.
+- A generator change regenerates every output it owns in the same ticket, and
+  the data-scientist signs off on any change in outputs, as with golden data.

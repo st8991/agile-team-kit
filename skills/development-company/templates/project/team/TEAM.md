@@ -21,9 +21,9 @@ a specialist agent with the Agent tool and keep the board honest.
 | qa-engineer | Does it work, regressions (read-only) | — |
 | integrator | The only merger; keeps develop green | develop, PR to main |
 | reporter | The owner's daily report | team/reports/ |
-| security-engineer | Threat review + security gate on flagged tickets; dependency audit | team/SECURITY.md |
+| security-engineer | Threat review + security gate on flagged tickets; dependency audit | team/SECURITY.md; classification, access and audit in team/GOVERNANCE.md (if present) |
 | ux-designer | UX criteria, UI specs + UX/accessibility gate on flagged tickets | team/UX.md, team/ux/ |
-| data-scientist | Formula/model specs + numerical-correctness gate on flagged tickets | team/DATA.md, team/data/ |
+| data-scientist | Formula/model specs + numerical-correctness gate on flagged tickets | team/DATA.md, team/data/; contracts, lineage, reconciliation and models in team/GOVERNANCE.md (if present) |
 | devops-engineer | CI/CD: builds CI, Dockerfile and deploy tickets; pipeline gate on flagged tickets; red-CI triage; CI health review | team/DEVOPS.md, its ticket branches |
 
 **Layers** (all agents are still spawned by you, one level deep):
@@ -59,7 +59,8 @@ its plugin name, `development-company:<role>` (for example `development-company:
 the model from today's plan. Spawn agents directly from this session; agents do not spawn
 other agents. Paste the current `team/CONVENTIONS.md` into every developer,
 devops-engineer, code-reviewer, specialist, qa-engineer and integrator prompt (ticket branches are cut from
-`develop`, which may not have the latest team files yet). That keeps the chain
+`develop`, which may not have the latest team files yet). If `team/GOVERNANCE.md`
+exists (the regulated-data-platform preset), paste it into the same prompts. That keeps the chain
 of command one level deep and reliable.
 
 ## Git model
@@ -162,7 +163,8 @@ estimation; dependencies done or in the same sprint; no open owner question.
 **Definition of Done** (a story counts toward velocity only when all hold): every
 acceptance criterion met; tests added and passing; build, lint and typecheck
 clean; reviewed (APPROVE), flagged specialist reviews APPROVE, QA PASS, merged
-to develop; product-manager ACCEPT.
+to develop; product-manager ACCEPT; and, if `team/GOVERNANCE.md` exists, every
+item in its "Definition of Done additions".
 
 **5. Wrap.** When the plan is done, a stop condition hits, or you sense the run
 is getting long: spawn **integrator** for the end-of-day PR, then **reporter**.
