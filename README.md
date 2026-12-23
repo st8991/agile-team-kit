@@ -134,7 +134,7 @@ copies into your repo so you and the retro can tune it per project.
 | In the plugin (updates with the plugin) | In your repo (yours, changes every run) |
 |---|---|
 | `agents/`: the 13 specialists | `team/`: process, backlog, sprint board, reports, retros |
-| `skills/`: the `/development-company` command and 49 team skills | `CLAUDE.md`: product rules and the code-quality standard |
+| `skills/`: the `/development-company` command and 51 team skills | `CLAUDE.md`: product rules and the code-quality standard |
 | `hooks/` + `scripts/`: the safety hook | `.claude/settings.json`: enables the plugin; permissions |
 | `skills/development-company/templates/`: what setup copies, plus presets | `.cc-safety-net/`: the hook's policy and team rules |
 
@@ -145,8 +145,9 @@ The safety hook only acts in repos that `/development-company setup` initialised
 
 Each agent preloads a few skills and can load others on demand. Most are copied
 at a pinned commit from community repos (Addy Osmani, Matt Pocock,
-obra/superpowers, Anthropic, Trail of Bits, GitHub and others), plus two of our
-own. [`SKILLS.md`](SKILLS.md) lists each skill's source, pin, license, roles and
+obra/superpowers, Anthropic, Trail of Bits, GitHub and others), plus several of
+our own, including `code-validation` (the validation ladder every ticket climbs)
+and `goal-scoping` (measurable goals and the per-sprint optimization loop). [`SKILLS.md`](SKILLS.md) lists each skill's source, pin, license, roles and
 our changes. A weekly research routine
 ([`maintainers/SKILL_RESEARCH_PROMPT.md`](maintainers/SKILL_RESEARCH_PROMPT.md))
 proposes changes as a PR; nothing changes until a maintainer merges it.

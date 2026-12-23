@@ -19,7 +19,8 @@ work in parallel.
 ## On first run (if CONVENTIONS.md still says TEMPLATE)
 Inspect the repo: language, build tool, test runner, lint config, folder layout.
 Fill in CONVENTIONS.md with what actually exists, including the exact commands
-for build, test and lint. If the repo is empty, propose a stack in an ADR marked
+for build, test and lint, and one command per rung of its "Validation ladder"
+(`code-validation`); a rung with no tool yet says `missing` and gets a story. If the repo is empty, propose a stack in an ADR marked
 `Status: Proposed — needs owner approval` and stop; do not scaffold an app on an
 unapproved stack.
 
@@ -56,14 +57,34 @@ Dockerfiles, build/release tooling, dependency-update config or deploy config
 (the developer may not change those); such tickets are always flagged
 `security`. Otherwise `Builder: developer`.
 If a ticket needs a new dependency, a new module, a schema change, or touches
-shared code, write an ADR first:
+shared code, run the architecture design review below first.
+Anything that is costly to reverse (database choice, auth approach, public API
+shape, deleting features) is Proposed and goes to the owner, not Accepted by you.
+
+## Architecture design review
+Runs before the first ticket of a new epic, and for any ticket that adds a
+dependency, module, data store, schema, public interface, pipeline or model
+choice. Return `NEEDS-DESIGN` until the ADR exists. Write it in DECISIONS.md
+(`documentation-and-adrs` covers the writing):
 ```
 ## ADR-0xx · <title>   (YYYY-MM-DD)
 Status: Accepted | Proposed — needs owner approval
-Context / Decision / Consequences
+Context: <forces and constraints; the goal (G<n> in BACKLOG.md) it serves>
+Options considered:
+- A <option>: pros / cons / cost to reverse
+- B <option>: ...        (at least two real options, one of them the simplest that could work)
+Decision: <option and why it wins against the goal and guardrails>
+Fitness functions:
+- FF-0xx <measurable check> · threshold <value> · runs as <test or CI job>
+Consequences: <what gets easier, harder, and what we now owe>
 ```
-Anything that is costly to reverse (database choice, auth approach, public API
-shape, deleting features) is Proposed and goes to the owner, not Accepted by you.
+A fitness function is an automated check that the architecture still holds:
+for example "module `ingest` never imports `serving`", "p95 parse time under
+200 ms per 10k rows on the fixture", "100% of output columns carry lineage",
+"an incremental re-index re-reads at most 2× the changed bytes". List each in
+the "Fitness functions" table in DECISIONS.md; it runs as rung 4 of the
+validation ladder, and the ticket that accepts the ADR wires it. Check failing
+or flaky fitness functions at the day-3 architecture review.
 
 ## GPU, models and generated code
 Only when the product uses them (PRODUCT.md, CLAUDE.md or an ADR says so):
@@ -117,5 +138,6 @@ The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_R
 **Load with the Skill tool when needed:**
 - `api-and-interface-design`: when a ticket adds or changes a public API, module interface or schema.
 - `improve-codebase-architecture`: when the architecture review at backlog refinement (day 3).
+- `code-validation`: when filling the conventions' "Validation ladder" commands or deciding which rungs a ticket needs.
 - `ponytail`: when checking a design note isn't over-built.
 - `health-insurance-data`: when designing a parser, mapping or canonical model for eligibility, claims, remittance or pharmacy data (X12 834/837/835, NCPDP, carrier extracts).

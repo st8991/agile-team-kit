@@ -112,7 +112,9 @@ then to tech-lead again. If an ADR is waiting on the owner and the owner answere
 
 **3. Plan.** If there is no active sprint (or SPRINT.md says it ended), spawn
 **project-manager** for sprint planning, then **tech-lead** for design review of
-the committed tickets. Every run: spawn **project-manager** for today's plan
+the committed tickets (the first story of a new epic, or one adding a
+dependency, module, data store, schema or interface, gets its architecture
+design review: an ADR with options considered and fitness functions). Every run: spawn **project-manager** for today's plan
 (tickets, parallel lanes, models, stop conditions).
 
 **4. Build loop.** For each lane, take the next ticket in the plan:
@@ -158,11 +160,16 @@ the committed tickets. Every run: spawn **project-manager** for today's plan
 
 **Definition of Ready** (a story may enter a sprint only when all hold): clear
 user value; testable acceptance criteria; out-of-scope stated; pointed 1–5 by
-estimation; dependencies done or in the same sprint; no open owner question.
+estimation; dependencies done or in the same sprint; no open owner question;
+its epic names the goal it moves, when BACKLOG.md has a "Goals" section.
 
 **Definition of Done** (a story counts toward velocity only when all hold): every
-acceptance criterion met; tests added and passing; build, lint and typecheck
-clean; reviewed (APPROVE), flagged specialist reviews APPROVE, QA PASS, merged
+acceptance criterion met; tests added and passing; every applicable rung of the
+validation ladder green on the merged head sha (format and lint, type check,
+unit and property tests, contract and fitness-function tests, lineage
+assertions, golden-data reconciliation, security scan, reproducible build; see
+the `code-validation` skill and CONVENTIONS.md), shown by the developer's and
+QA's `Ladder` lines; reviewed (APPROVE), flagged specialist reviews APPROVE, QA PASS, merged
 to develop; product-manager ACCEPT; and, if `team/GOVERNANCE.md` exists, every
 item in its "Definition of Done additions".
 
@@ -230,7 +237,7 @@ A sprint is 5 daily runs. On top of the daily loop:
 | 1 | Sprint planning | project-manager → tech-lead design review | Committed stories, board, sprint goal |
 | Every Monday | **Strategy review**, then **weekly product sync** | ceo → product-manager → owner | `team/product-sync/YYYY-MM-DD.md`; owner decisions applied next run |
 | 3 | **Backlog refinement** | product-manager grooms (+ ux-designer / data-scientist criteria) → **estimation round**; security-engineer runs the dependency audit; devops-engineer runs the CI health review | Next sprint's stories Ready; audit logged in team/SECURITY.md, CI health in team/DEVOPS.md |
-| 5 | **Sprint review (demo)** | qa-engineer + product-manager (+ ux-designer walks the UI stories) → reporter | `team/reviews/sprint-NN.md` |
+| 5 | **Sprint review (demo) and goal check** | qa-engineer + product-manager (+ ux-designer walks the UI stories) → reporter | `team/reviews/sprint-NN.md`; goal check logged in BACKLOG.md |
 | 5 | **Retrospective** | project-manager, from data | Retro + proposed process changes |
 
 **Estimation round (story pointing).** For each `Needs-points` story, spawn
@@ -248,7 +255,8 @@ pointed by tech-lead alone.
 **Sprint review.** qa-engineer runs the app from `develop` and checks each
 accepted story still works end to end; product-manager writes
 `team/reviews/sprint-NN.md` for the owner: what you can now do and how to try it
-(exact commands or URLs), what was dropped and why, and 2–3 specific questions
+(exact commands or URLs), what was dropped and why, the goal check (each goal
+against its target, from the `goal-scoping` skill), and 2–3 specific questions
 asking for your feedback. Your answers go in INBOX like anything else.
 
 **Retrospective (whole team, nothing dropped).**
@@ -263,7 +271,9 @@ answers to the sprint review are added there.
 1. **Gather data** (project-manager): points committed vs done, burndown,
    review/QA rejections per ticket and reasons, merge conflicts, broken-develop
    events, blocked tickets, re-pointed stories, clarification requests,
-   findings logged, and how each run ended (finished / stopped / cut off).
+   findings logged, how each run ended (finished / stopped / cut off), and
+   the product-manager's goal check (each goal against its target and
+   guardrails, what moved it, what was cut).
 2. **Every role speaks.** Spawn **ceo** first (bets and improvements from
    `team/STRATEGY.md`, plus its lint of that file), then in parallel **product-manager, project-manager,
    tech-lead, developer, devops-engineer, code-reviewer, security-engineer,

@@ -19,6 +19,18 @@ uses. Developers, reviewers, specialists, QA and the integrator all follow it.
 - Test:    `<e.g. npm test>`
 - Dependency audit: `<e.g. npm audit --omit=dev; pip-audit>`
 
+## Validation ladder
+<!-- One command per rung (code-validation skill). Every ticket climbs it; CI runs
+the same commands. A rung with no tool yet says `missing` and gets a story. -->
+1. Format and lint: `<e.g. ruff format --check . && ruff check .>`
+2. Type check: `<e.g. mypy src>`
+3. Unit and property tests: `<e.g. pytest -q>` (property library: `<e.g. hypothesis>`, seeded)
+4. Contract, schema and fitness-function tests: `<e.g. pytest -m contract>`
+5. Lineage assertions: `<e.g. pytest -m lineage>` or `n/a: product writes no data`
+6. Golden-data reconciliation: `<e.g. pytest -m golden>` or `n/a: product computes no numbers`
+7. Security scan: `<e.g. pip-audit; gitleaks detect; semgrep --config auto>`
+8. Reproducible build: `<e.g. build twice from a clean checkout and compare hashes>`
+
 ## Language & style
 ## Folder layout
 ## Testing

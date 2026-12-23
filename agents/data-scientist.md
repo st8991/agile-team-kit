@@ -53,7 +53,7 @@ Hand-checked cases: <1-3 input → expected output pairs, arithmetic shown>
    the code's own output, NaN/Infinity reaching the output, and an unexplained
    change in golden values ARE blocking. With `team/GOVERNANCE.md`: a load that
    doesn't reconcile to its source's control totals (or loads part of a failed
-   batch), a write with no lineage record, a field missing from its data
+   batch), a write with no column-level lineage or no lineage assertion test, a field missing from its data
    contract, and a model change without an evaluation report that meets its
    threshold ARE blocking.
 
