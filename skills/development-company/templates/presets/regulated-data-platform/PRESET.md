@@ -62,7 +62,8 @@ trustworthy.
    reviewed ticket; every run emits lineage. Onboarding a new source is one such
    workflow: a model proposes a mapping, a generator turns the approved mapping
    spec into code, and that code reaches the product only through a ticket.
-8. **Model tuning:** fine-tuning (LoRA or QLoRA adapters first, full fine-tunes
+8. **Model tuning:** fine-tuning of open-weight base models, self-hosted in the
+   approved environment (LoRA or QLoRA adapters first, full fine-tunes
    by ADR) and hyperparameter search for the product's tasks (mapping proposals,
    field extraction, classification). Each run records its config, code version
    and the lineage of its de-identified training data, on GPU where the owner
@@ -91,6 +92,10 @@ trustworthy.
   quarantined.
 - Indexes over external sources are incremental and keyed by object
   checksum; a full re-index is a ticket, not a habit.
+- Models are open-weight and self-hosted in the approved environment by
+  default. A hosted model API is used only under an owner decision recorded
+  as an ADR, and never receives personal or regulated data until a signed BAA
+  (or the regulation's equivalent) covers it.
 - Model weights, adapters and compressed variants live outside git, versioned,
   with lineage to the parent model and the data they were trained, calibrated
   or evaluated on. A model is chosen from its task's leaderboard, not by taste.

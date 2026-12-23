@@ -77,6 +77,15 @@
   pull request and push to `main`.
 - `maintainers/RELEASING.md`: semver rules, CHANGELOG format, release checks,
   release steps and rollback.
+- Proposal, not shipped: `docs/HARNESS.md` designs a factory harness that runs
+  the same team and gates on self-hosted open-weight models (vLLM or SGLang
+  behind a LiteLLM router, role-to-model routing by evaluation, swarms with one
+  worktree per agent, lineage for generated code, a factory benchmark and a
+  phased migration with owner decisions), with a role-routing template in
+  `templates/harness/MODELS.md` that setup does not copy. The `ml-platform`
+  and `regulated-data-platform` presets now default to open-weight,
+  self-hosted models; a hosted model needs an owner decision, and for
+  regulated data a signed BAA.
 
 ## 0.2.1 · 2026-11-22
 

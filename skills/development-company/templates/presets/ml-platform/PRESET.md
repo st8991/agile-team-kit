@@ -34,8 +34,9 @@ for `data`, and the data-scientist gates the evaluation.
 Ask one at a time; write each answer where it says. Never guess: a skipped
 answer stays `<…>` and becomes a question for the owner.
 - The model tasks (for example classification, extraction, ranking,
-  generation) and the base models or families allowed, with their licenses →
-  CLAUDE.md "Decisions already made".
+  generation) and the base models or families allowed, with their licenses
+  (open-weight and self-hosted by default) → CLAUDE.md "Decisions already
+  made".
 - Where training data comes from, and whether the product may use it for
   training (license, consent, contract) → `team/PRODUCT.md` "Must / must not".
 - Compute: CPU only, an approved GPU machine (model, driver and CUDA version),
@@ -75,7 +76,8 @@ model records the data, code, config and parent it came from.
    pruning, and distillation into smaller students. Each compressed model is
    a new leaderboard candidate, must stay within the threshold of its parent,
    and records lineage to the parent weights and calibration data.
-7. **Serving:** the selected model behind a versioned interface, with a
+7. **Serving:** the selected model, self-hosted on the owner's compute by
+   default, behind a versioned interface, with a
    rollback to the previous model, latency and error monitoring, and drift
    checks on inputs and outputs.
 8. **Promotion:** moving a model to production is a reviewed ticket with its
@@ -83,6 +85,9 @@ model records the data, code, config and parent it came from.
 
 ## Starter: Conventions (for CLAUDE.md)
 
+- Models are open-weight and self-hosted by default (on the owner's
+  approved compute, behind an OpenAI-compatible endpoint). A hosted model API
+  is used only under an owner decision recorded as an ADR.
 - No model is trained or swapped without its task's evaluation set and
   threshold written first, in `team/data/<story-id>.md`.
 - The frozen evaluation set never enters training, tuning, calibration or
