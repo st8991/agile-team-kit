@@ -34,9 +34,15 @@ will read it:
   for the owner go to "Needs you".
 - **Plain words.** Short sentences, full words, no jargon a new adopter must
   decode. Templates under `skills/development-company/templates/` stay templates: no project data.
-- **Test it.** Load your checkout with `claude --plugin-dir .`, run
-  `/development-company setup` and `/development-company` on a scratch repo with your change, run
-  `claude plugin validate .`, and say in the PR what you saw.
+- **Test it.** Run the self-checks CI runs: `python3 scripts/check-kit.py`
+  (JSON, shell scripts with shellcheck, frontmatter, the SKILLS.md registry,
+  relative links, doc counts, version and CHANGELOG entry),
+  `python3 tests/test_presets.py` (setup templates and presets) and
+  `claude plugin validate .`. Then load your checkout with
+  `claude --plugin-dir .`, run `/development-company setup` and
+  `/development-company` on a scratch repo with your change, and say in the PR
+  what you saw. A new preset adds its expected files to `tests/test_presets.py`.
+  Releases follow [maintainers/RELEASING.md](maintainers/RELEASING.md).
 
 ## Vendored skills
 
@@ -62,7 +68,10 @@ Skills in `skills/` change only through the process in
 - [ ] The PR says what changed, why, and what you tested.
 - [ ] No secrets, tokens, personal data or details from your own project.
 - [ ] Template files are still generic.
-- [ ] `claude plugin validate .` passes; the version in `.claude-plugin/plugin.json` is bumped.
+- [ ] CI is green (`python3 scripts/check-kit.py`, `python3 tests/test_presets.py`,
+      `claude plugin validate .`).
+- [ ] The version in `.claude-plugin/plugin.json` is bumped and `CHANGELOG.md`
+      has an entry for it.
 - [ ] New or changed skills: registry and notices updated, license allows it.
 - [ ] Docs updated (`README.md`, `docs/GETTING_STARTED.md`, the `team/SETUP.md` template) if
       adopters need to do something differently.

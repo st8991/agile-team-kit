@@ -58,7 +58,10 @@ Setup first asks whether a preset fits your product. Pick
 (health-plan eligibility and claims, benefits, payroll): you get a "Regulated
 data" section in `team/PRODUCT.md` to fill in, a `team/GOVERNANCE.md` that adds
 classification, lineage, reconciliation, audit and model gates to the
-Definition of Done, and a starter roadmap. Otherwise pick none.
+Definition of Done, and a starter roadmap. Pick `data-pipeline` for batch or
+streaming lakehouse pipelines (lineage and data-quality gates), `ml-platform`
+for model training, tuning, compression and evaluation-gated selection, or
+`web-app` for starter answers only. Otherwise pick none.
 
 Setup copies `CLAUDE.md`, `.claude/settings.json`, `.cc-safety-net/` and `team/`
 into your repo. It never overwrites:
