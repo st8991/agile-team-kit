@@ -90,7 +90,8 @@ the owner already has. The source is
      `team/CONVENTIONS.md`, and add those commands to `allow` in
      `.claude/settings.json`.
    - A first request for the team → append to `team/INBOX.md`, dated today.
-   - With the `regulated-data-platform` preset, also: the "Regulated data"
+   - With the `regulated-data-platform` preset, also: its `PRESET.md` "Setup
+     questions" (which sector packs apply), then the "Regulated data"
      section of `team/PRODUCT.md`, one question per line (data subjects,
      regulations, sources, who may see personal data, retention,
      de-identification standard, where data may live, compute). Never guess

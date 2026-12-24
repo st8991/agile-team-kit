@@ -26,15 +26,31 @@ Change them only through the owner or a retro action. -->
 - [ ] Model changes: an evaluation report against the current model on the
       frozen evaluation set, and an updated model card (see "Models").
 - [ ] Generated code: follows "Generated code".
+- [ ] Sector packs: the change meets the rules of every pack listed in
+      "Sector packs" that covers the data it touches.
 
 ## Classification  (security-engineer)
 One row per field, by canonical name. Classes: `public`, `internal`,
 `personal` (identifies a person), `sensitive` (health, financial, government
-identifiers). A ticket that touches a `personal` or `sensitive` field is
-flagged `security` and `data`.
+identifiers). Sector data classes come from the chosen packs (see "Sector
+packs"): `PHI`, `education record`, `nonpublic personal information`, `CUI`,
+`ITAR technical data`. A field with a sector class is `sensitive` at least,
+and its pack's rules apply to it. A ticket that touches a `personal` or
+`sensitive` field is flagged `security` and `data`.
 
-| Field (canonical) | Class | Source fields | Allowed uses | Masking in non-production | Retention |
-|---|---|---|---|---|---|
+| Field (canonical) | Class | Sector class | Source fields | Allowed uses | Masking in non-production | Retention |
+|---|---|---|---|---|---|---|
+
+## Sector packs  (security-engineer)
+The packs the owner chose in `team/PRODUCT.md` ("Regulated data"), one row each,
+copied from the preset's pack table at setup. Each pack's rules join the
+Definition of Done (see above) and tighten the sections it names; its
+operating limits (for example US-person-only operators and support for ITAR
+data) bind every role. The owner confirms the rules; the team never assumes a
+pack applies or does not.
+
+| Pack | Rules | Data classes | Tightens | Operating limits |
+|---|---|---|---|---|
 
 ## Data contracts  (data-scientist)
 One contract per source and per output, in `team/governance/contract-<name>.md`:

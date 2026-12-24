@@ -172,6 +172,30 @@ that breaks a guardrail returns to its previous model.
 - Weights are checked against published checksums, and each model's license is
   reviewed, before it is served.
 
+## Running in regulated environments
+
+For customers under the regulated-data-platform preset's sector packs
+(insurance, health, finance, higher education, government, engineering and
+defense):
+
+- **Inside the customer's boundary.** The harness, the model gateway, the
+  weights and the lineage store run in the customer's own environment. No
+  prompt, code or data leaves it.
+- **Offline install.** A release ships as signed images, pinned packages and
+  checksummed weights that install with no internet access; upgrades arrive
+  the same way, by ticket.
+- **FIPS-validated crypto where a pack requires it.** The government and
+  engineering and defense packs need FIPS 140-validated modules for data at
+  rest and in transit; the harness runs on a FIPS-enabled host OS and builds.
+- **No hosted fallback for CUI or ITAR data.** For those classes the routing
+  table names no hosted model at all; if every local model fails, the work
+  stops and goes to a person.
+- **US-person operators where ITAR applies.** Only US persons operate,
+  support or read logs of a deployment that holds ITAR technical data.
+- **Evidence per pack.** Lineage and the audit log are mapped to each chosen
+  pack's controls (for example access records for HIPAA and GLBA, NIST SP
+  800-171 controls for CMMC), so an auditor gets one evidence report per pack.
+
 ## Migration path
 
 | Phase | What changes | Exit |
