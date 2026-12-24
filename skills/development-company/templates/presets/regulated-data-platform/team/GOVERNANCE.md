@@ -33,9 +33,11 @@ Change them only through the owner or a retro action. -->
 One row per field, by canonical name. Classes: `public`, `internal`,
 `personal` (identifies a person), `sensitive` (health, financial, government
 identifiers). Sector data classes come from the chosen packs (see "Sector
-packs"): `PHI`, `education record`, `nonpublic personal information`, `CUI`,
-`ITAR technical data`. A field with a sector class is `sensitive` at least,
-and its pack's rules apply to it. A ticket that touches a `personal` or
+packs"): `PHI`, `education record`, `nonpublic personal information`,
+`deal confidential`, `CUI`, `ITAR technical data`. A field with a sector class
+is `sensitive` at least, and its pack's rules apply to it. `cardholder data`
+(card numbers, track data, security codes) is never a field: it stays with the
+processor. A ticket that touches a `personal` or
 `sensitive` field is flagged `security` and `data`.
 
 | Field (canonical) | Class | Sector class | Source fields | Allowed uses | Masking in non-production | Retention |

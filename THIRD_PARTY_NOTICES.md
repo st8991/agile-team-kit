@@ -67,7 +67,6 @@ to the code your team writes.
 | code-validation | Own work |
 | goal-scoping | Own work |
 | factory-operations | Own work |
-| health-insurance-data | Own work from public knowledge of the HIPAA X12 005010 transactions and NCPDP pharmacy data; no implementation-guide text copied |
 | threat-modeling | Own rewrite of ideas from [anthropics/defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness); no text copied |
 
 ## Tools downloaded at run time (not redistributed)

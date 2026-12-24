@@ -11,9 +11,6 @@
 - `team/TEAM.md`: when `team/GOVERNANCE.md` exists, the scrum master pastes it
   into the same prompts as the conventions, and its "Definition of Done
   additions" join the Definition of Done. Projects without it are unchanged.
-- New own skill `health-insurance-data` (X12 834/837/835, NCPDP and carrier
-  extracts, canonical benefits model, reconciliation, synthetic fixtures), on
-  demand for tech-lead, developer and data-scientist.
 - tech-lead flags personal or regulated data for security and data, and gains a
   short section on GPU stacks, CPU-path CI, model evaluation gates and generated
   code. security-engineer and data-scientist gate the governance rules;
@@ -43,11 +40,13 @@
   GOVERNANCE.md covers lineage for indexes and models, model selection and
   compression.
 - regulated-data-platform preset is now sector-neutral, with sector packs
-  for insurance, health, finance, higher education, government, and
-  engineering and defense. Setup asks which apply; each pack adds data classes
-  (PHI, education record, nonpublic personal information, CUI, ITAR technical
-  data), tightens named GOVERNANCE.md sections and joins the Definition of
-  Done. `docs/HARNESS.md` gains "Running in regulated environments".
+  for finance (private equity), hospitality, health, higher education,
+  government, and engineering and defense. Setup asks which apply; each pack
+  adds data classes (PHI, education record, nonpublic personal information,
+  deal confidential, CUI, ITAR technical data; cardholder data is never
+  stored), tightens named GOVERNANCE.md sections and joins the Definition of
+  Done. Its examples and starter roadmap use private equity portfolio-company
+  financials and hospitality POS data. `docs/HARNESS.md` gains "Running in regulated environments".
 
 - Factory operating layer, for one owner running the team on several product
   repos. New `/development-company factory` mode for a headquarters repo: the

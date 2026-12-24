@@ -43,7 +43,7 @@ Install the plugin one of two ways:
   /plugin marketplace add st8991/agile-team-kit
   /plugin install development-company@development-company
   ```
-  When it asks for a scope, **project** is the tidy choice: the team's 52 skills
+  When it asks for a scope, **project** is the tidy choice: the team's 51 skills
   then only load in this repo. User scope works too.
 
 The safety hook stays inactive in repos that weren't set up. Then, in Claude Code
@@ -55,10 +55,10 @@ at the root of your app's repo:
 
 Setup first asks whether a preset fits your product. Pick
 `regulated-data-platform` if the product handles personal or regulated data
-(health-plan eligibility and claims, benefits, payroll): you get a "Regulated
-data" section in `team/PRODUCT.md` to fill in, a `team/GOVERNANCE.md` that adds
-classification, lineage, reconciliation, audit and model gates to the
-Definition of Done, and a starter roadmap. Pick `data-pipeline` for batch or
+(portfolio-company financials, guest and staff records, health records): you
+get a "Regulated data" section in `team/PRODUCT.md` to fill in, a
+`team/GOVERNANCE.md` that adds classification, lineage, reconciliation, audit
+and model gates to the Definition of Done, and a starter roadmap. Pick `data-pipeline` for batch or
 streaming lakehouse pipelines (lineage and data-quality gates), `ml-platform`
 for model training, tuning, compression and evaluation-gated selection, or
 `web-app` for starter answers only. Otherwise pick none.

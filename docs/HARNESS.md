@@ -120,7 +120,7 @@ enough to prove the loop and the benchmark.
 
 Add nodes only when the queue waits on GPUs, and pick the platform by ADR then:
 - **Kubernetes** with NVIDIA's GPU Operator (check), one deployment per model
-  server. Fits if the broker platform deploys on Kubernetes anyway.
+  server. Fits if the product deploys on Kubernetes anyway.
 - **Ray** (Apache-2.0), with Ray Serve for models and Ray tasks for workers.
   Fits if training and tuning jobs share the same GPUs, since one scheduler
   ranks both.
@@ -175,7 +175,7 @@ that breaks a guardrail returns to its previous model.
 ## Running in regulated environments
 
 For customers under the regulated-data-platform preset's sector packs
-(insurance, health, finance, higher education, government, engineering and
+(finance, hospitality, health, higher education, government, engineering and
 defense):
 
 - **Inside the customer's boundary.** The harness, the model gateway, the

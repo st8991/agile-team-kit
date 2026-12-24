@@ -85,5 +85,4 @@ slowed you on this task.
 The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_ROOT}/skills/` (registry: `${CLAUDE_PLUGIN_ROOT}/SKILLS.md`). Where a skill conflicts with CLAUDE.md or team/TEAM.md, the repo's rules win, and your output format above stays the same.
 
 **Load with the Skill tool when needed:**
-- `health-insurance-data`: when the ticket touches eligibility, claims, remittance or pharmacy data: field meanings, reversals, reconciliation totals and synthetic fixtures.
 - `property-based-testing`: when a data spec should state properties (roundtrip, invariant, oracle against a reference implementation) alongside the hand-checked cases, and when you review property tests on a flagged branch.
