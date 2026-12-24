@@ -7,8 +7,9 @@ phase.
 
 The software factory is the firm's own internal tool, built into how the
 business works. It is not sold or hosted for anyone else. The harness is its
-engine: code generation plus orchestration across many models, open-weight and
-foundation (hosted) models alike, and across many swarms of agents at once. It
+engine: code generation plus orchestration across three tiers of models
+(hosted foundation models, open-weight models, and custom models the firm
+trains itself) and across many swarms of agents at once. It
 serves two lanes of work, described under "What the factory is for": client
 delivery, where it builds each client's Databricks or Snowflake platform from
 a configurable delivery package, and R&D on the AI OS. Both lanes run the same
@@ -47,9 +48,10 @@ improve in one place and flow to every later package.
 ## Goals and non-goals
 
 Goals:
-- Run each agent role on the cheapest model that passes its threshold:
-  self-hosted open-weight models on the owner's GPUs first, foundation models
-  where the lane's policy allows, all behind one OpenAI-compatible endpoint.
+- Run each agent role on the cheapest model that passes its threshold, from
+  any of three tiers: custom internal models and open-weight models on the
+  owner's GPUs, and foundation models where the lane's policy allows, all
+  behind one OpenAI-compatible endpoint.
 - Choose each role's model by evaluation, with fallbacks.
 - Run several **swarms** at once (one per product, client package or R&D
   track) on one or more GPU nodes (a **cluster**), each with its own lane,
@@ -63,8 +65,8 @@ Non-goals:
 - Changing `team/TEAM.md`, the gates or the deny rules. The harness runs the
   same process.
 - Agents spawning agents. One orchestrator spawns; agents report back.
-- Training a coding model from scratch. Fine-tuning adapters on factory data is
-  a later, separate decision.
+- Training a coding model from scratch before fine-tuned adapters have proved
+  their worth on the factory benchmark.
 - Hosting models for outside customers, or selling the factory as a product.
 
 ```
@@ -88,10 +90,45 @@ GPU time and hosted-model budget by each product's or package's factory share.
 | Foundation models | Hosted models (for example Claude, GPT or Gemini) connected as router providers behind the same aliases. Allowed per lane and per role by owner decision; in the client lane only where the client's contract allows; never for regulated data without the client's written agreement (a signed BAA for PHI) | Each provider's terms reviewed before use |
 
 Agents call aliases (`coder-large`, `general-large`, `small`,
-`foundation-large`), never a raw model name, so a swap is one line in the router config and `MODELS.md`. Each
+`foundation-large`, and `custom-*` for the firm's own models), never a raw
+model name, so a swap is one line in the router config and `MODELS.md`. Each
 server pins its weights by revision and checksum and its engine by version.
 Tool-call parsing differs by model family and engine flag (check per model);
 the benchmark catches a broken parser before a role goes live.
+
+## Model tiers and the registry
+
+| Tier | What it is | Served by | Allowed |
+|---|---|---|---|
+| Foundation | Hosted models from model vendors | Vendor APIs through the router | Per lane policy and the client's contract |
+| Open-weight | Published weights, unchanged | vLLM or SGLang on the owner's GPUs | Every lane, once the license is reviewed |
+| Custom internal | Models the firm fine-tunes (LoRA or QLoRA adapters first) or trains on its own data, on an open-weight base | vLLM or SGLang, adapters loaded per request | Every lane whose policy names the alias, after promotion |
+
+**Registry.** Every model the router can call has one entry in a model
+registry (MLflow by ADR): alias, tier, base model and its revision and
+checksum, adapter or weights checksum, license, training run id, training data
+snapshot ids, evaluation report, owner approval and status. The router config
+is generated from the registry, so a model nobody registered cannot be called.
+
+**Custom models: how one reaches a role.**
+1. **Data.** Training data comes from the factory's own history (merged
+   tickets, approved reviews, accepted mappings), the firm's own documents and
+   synthetic data. Each training set is a versioned snapshot with a checksum
+   and column-level lineage back to its sources, recorded in the lineage
+   ledger like any pipeline run.
+2. **Client data rule.** Client data never trains or tunes an internal model
+   unless the client has given written consent for that use, and then only a
+   model used for that client alone unless the consent says otherwise.
+   Regulated data also needs its sector pack's terms (a signed BAA for PHI;
+   never CUI or ITAR data). The training job checks each snapshot's data tags
+   and refuses one that breaks this rule.
+3. **Train.** A run records config, code version, base model, data snapshot
+   ids, hardware and seed, so it can be repeated.
+4. **Evaluate.** The candidate runs the same factory benchmark and holdout as
+   every other model, plus a check that it does not leak training records.
+5. **Promote.** It moves `proposed` → `shadow` → `live` in `MODELS.md` under
+   the same thresholds and guardrails, by a pull request the owner merges.
+   A new version is a new registry entry; rollback is a status change.
 
 ## Role-to-model routing
 
@@ -274,7 +311,10 @@ Every step reverses by setting a role's status back in `MODELS.md`.
   owner's job, and tool-call formats break on upgrades. Pin everything, upgrade
   by ticket, rerun the benchmark on every change.
 - **Licenses.** Model licenses vary (Apache-2.0, MIT, custom terms with use
-  limits).
+  limits). A custom model inherits its base model's license terms.
+- **Training data leaks.** A custom model can repeat what it was trained on.
+  Client data stays out without written consent, every training set is
+  tagged and traced, and the leak check runs before promotion.
 - **Client confidentiality.** Several client swarms on one cluster could leak
   context between clients. Each swarm gets its own credentials, worktrees,
   queue partition and prompt history, and the lineage ledger records which
@@ -296,3 +336,4 @@ Every step reverses by setting a role's status back in `MODELS.md`.
 | D8 | Retire Claude Code for daily runs | Only after phase 3 holds for a full sprint with no guardrail broken |
 | D9 | First client delivery package | Databricks and Snowflake pipeline builds on the `data-pipeline` preset, one package file per client |
 | D10 | Content-aware routing | Off; fixed role and lane aliases until a router wins paired runs on the factory benchmark |
+| D11 | First custom internal model | A LoRA adapter for one role (for example the mapping or reviewer task) trained on factory history and synthetic data, only after phase 1's baseline |

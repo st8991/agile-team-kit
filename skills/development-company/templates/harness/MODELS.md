@@ -50,8 +50,8 @@ Rules:
 
 | Lane | Aliases allowed | Foundation models | Notes |
 |---|---|---|---|
-| client delivery | coder-large, general-large, coder-medium, small | Only where the client's package allows | Client data never in prompts unless the contract says so |
-| R&D (AI OS) | all | Allowed per role by owner decision | Synthetic data only |
+| client delivery | coder-large, general-large, coder-medium, small, custom-* trained without that client's data or with its written consent | Only where the client's package allows | Client data never in prompts unless the contract says so |
+| R&D (AI OS) | all, including custom-* | Allowed per role by owner decision | Synthetic data only |
 | own products | all | Per product's "Model overrides" | |
 
 ## Model aliases
@@ -67,6 +67,7 @@ before serving it.
 | coder-medium | Mid-size coding models that fit one GPU, e.g. 20–35B-class coders | `<…>` | `<…>` | `<…>` |
 | small | Small instruct models for summaries, e.g. gpt-oss-20b-class | `<…>` | `<…>` | `<…>` |
 | foundation-large | Hosted foundation models, e.g. Claude, GPT or Gemini | `<provider, through the router>` | `<model version>` | `<terms reviewed: yes / no>` |
+| custom-`<task>` | The firm's own fine-tuned or trained models on an open-weight base; one alias per task, each with a registry entry (training run, data snapshots, evaluation report) | `<vLLM or SGLang, adapter loaded per request>` | `<base revision; adapter checksum>` | `<base license reviewed>` |
 
 ## Change log
 
