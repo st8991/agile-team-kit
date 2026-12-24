@@ -184,6 +184,35 @@ Ladder line has no `fail` and no `missing`. Fallback order: the next model on
 the role's leaderboard, then a foundation model if the owner approved one for that
 role and the lane allows it, then the ticket goes Blocked.
 
+## Session handoff across models
+
+When a role's model runs out of quota, hits rate limits, goes down or costs too
+much, the session continues on the next model in that role's chain instead of
+starting over. The full design is in the Claude Doc
+[Session handoff across models: design](https://claude.ai/artifact/VwPPRTAgVZGF1gThXdQQEb).
+In short:
+
+- **One portable session record.** The harness, not any vendor, keeps each
+  session as a model-neutral event log (system prompt, messages, tool calls and
+  results, files by checksum, memory, task state, provenance). Adapters
+  translate it per call for Anthropic, OpenAI, Gemini and OpenAI-compatible
+  open-weight servers, including tool schemas and roles.
+- **What doesn't move.** Hidden reasoning, provider prompt caches, server-side
+  tools and provider file ids stay with their vendor. A handoff packet (goal,
+  state, decisions, open items) and compaction of older turns replace them;
+  everything left out stays reachable through a lookup tool.
+- **Failover.** Switches happen at step boundaries along the role's fixed
+  fallback chain in `MODELS.md` (LiteLLM `fallbacks` and
+  `context_window_fallbacks`), filtered first by the client's allowed
+  providers; the local open-weight model is the always-allowed last stop.
+- **Checks and lineage.** After a switch the new model restates the task and
+  runs a harmless tool call before real work; the ticket's normal gates still
+  apply. Each switch writes a handoff record (from, to, trigger, packet
+  checksum, check result) to the lineage ledger.
+- **Training data.** Turns written by hosted foundation models are tagged and
+  never used to train custom internal models, because the vendors' terms bar
+  using outputs to build competing models.
+
 ## Agent runtime
 
 The runtime drives a model through the coding loop: read, edit, run commands,
