@@ -10,7 +10,7 @@ Time zone: <e.g. America/Chicago>   <!-- used for the Monday product sync -->
 
 ## What "good" looks like in the next month
 <!-- 3–5 concrete, checkable outcomes. Give a number where you can ("a new
-     portfolio company's books load and tie out in under a day"): the product manager turns each into a goal
+     loan tape maps and ties to its purchase agreement in under a day"): the product manager turns each into a goal
      with a metric, baseline and target, and asks you to confirm the target. -->
 
 ## Must / must not
@@ -22,10 +22,10 @@ Time zone: <e.g. America/Chicago>   <!-- used for the Monday product sync -->
 ## Regulated data (owner decides; the team never assumes)
 <!-- The team reads this before any ticket that touches data. Leave `<…>` where
 you haven't decided: the product manager turns each one into a question for you. -->
-- **Sector packs:** <e.g. finance (private equity) and hospitality; or health, higher education, government, engineering and defense; or none>
-- **Data subjects:** <e.g. limited partners; portfolio-company employees and customers named in the books; guests and staff; patients; students>
-- **Regulations and contracts:** <e.g. SEC Regulation S-P (registered adviser), LP agreements and NDAs, PCI DSS, state privacy laws, HIPAA, FERPA, CMMC, ITAR, client agreements>
-- **Sources:** <e.g. each portfolio company's general ledger, trial balance and bank statements; Toast sales, labor, tips and catering exports; the format each one sends; how files arrive>
+- **Sector packs:** <e.g. finance (distressed-loan private equity) and hospitality; or health, higher education, government, engineering and defense; or none>
+- **Data subjects:** <e.g. borrowers named in loan tapes and servicer reports; limited partners; guests and staff; patients; students>
+- **Regulations and contracts:** <e.g. SEC Regulation S-P (registered adviser), the GLBA Safeguards Rule, CFPB Regulation F for collected consumer loans, LP agreements, NDAs and loan sale agreements, PCI DSS, state privacy laws, HIPAA, FERPA, CMMC, ITAR, client agreements>
+- **Sources:** <e.g. each seller's loan tape and loan files, servicer remittance reports, bank statements; Toast sales, labor, tips and catering exports; the format each one sends; how files arrive>
 - **Who may see personal data:** <roles; everyone else sees de-identified data>
 - **Retention:** <how long raw files and loaded data are kept, and how they are deleted>
 - **De-identification standard:** <e.g. HIPAA Safe Harbor or expert determination, for analytics and model training>

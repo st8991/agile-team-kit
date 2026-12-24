@@ -56,7 +56,7 @@ the owner already has. The source is
    `PRESET.md` that says what it is for. List them and ask the owner whether one
    fits, recommending none unless the product clearly matches. There are four:
    `regulated-data-platform`, for products that handle personal or regulated data
-   (portfolio-company financials, guest and staff records, health records);
+   (loan tapes, guest and staff records, health records);
    `data-pipeline`, for batch or streaming lakehouse pipelines; `ml-platform`, for model training,
    tuning, compression, selection and serving; and `web-app`. Apply one at most.
    With a preset picked, the files under the preset's folder (other than
