@@ -42,6 +42,12 @@
   lineage (OpenLineage by default) as the first-class requirement;
   GOVERNANCE.md covers lineage for indexes and models, model selection and
   compression.
+- regulated-data-platform preset is now sector-neutral, with sector packs
+  for insurance, health, finance, higher education, government, and
+  engineering and defense. Setup asks which apply; each pack adds data classes
+  (PHI, education record, nonpublic personal information, CUI, ITAR technical
+  data), tightens named GOVERNANCE.md sections and joins the Definition of
+  Done. `docs/HARNESS.md` gains "Running in regulated environments".
 
 - Factory operating layer, for one owner running the team on several product
   repos. New `/development-company factory` mode for a headquarters repo: the

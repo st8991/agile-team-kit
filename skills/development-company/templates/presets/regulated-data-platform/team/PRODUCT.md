@@ -22,13 +22,14 @@ Time zone: <e.g. America/Chicago>   <!-- used for the Monday product sync -->
 ## Regulated data (owner decides; the team never assumes)
 <!-- The team reads this before any ticket that touches data. Leave `<…>` where
 you haven't decided: the product manager turns each one into a question for you. -->
-- **Data subjects:** <e.g. plan members and their dependants>
-- **Regulations and contracts:** <e.g. HIPAA (we act as a business associate), state privacy law, client agreements>
+- **Sector packs:** <e.g. insurance; or health, finance, higher education, government, engineering and defense; or none>
+- **Data subjects:** <e.g. plan members and their dependants; patients; students; customers>
+- **Regulations and contracts:** <e.g. HIPAA (we act as a business associate), NAIC #668 states, GLBA, FERPA, CMMC, ITAR, client agreements>
 - **Sources:** <e.g. carrier eligibility and claims files; the format each one sends; how files arrive>
 - **Who may see personal data:** <roles; everyone else sees de-identified data>
 - **Retention:** <how long raw files and loaded data are kept, and how they are deleted>
 - **De-identification standard:** <e.g. HIPAA Safe Harbor or expert determination, for analytics and model training>
-- **Where data may live:** <e.g. our cloud account in one region; never a developer laptop>
+- **Where data may live:** <e.g. our cloud account in one region; inside the customer's own boundary; never a developer laptop>
 - **Compute:** <e.g. CPU only for now / approved GPU machine: model, driver and CUDA version>
 
 ## Tech constraints
