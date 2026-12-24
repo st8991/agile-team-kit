@@ -19,7 +19,7 @@ table).
 | Service | For | Setup | Notes |
 |---|---|---|---|
 | New product | An idea with a vision and an owner | A new repo, `/development-company setup` (preset none) | Owner-only: a new repo |
-| Regulated data product | Personal or regulated data (health-plan eligibility and claims, benefits, payroll) | `/development-company setup`, preset `regulated-data-platform` | GOVERNANCE.md joins the Definition of Done |
+| Regulated data product | Personal or regulated data (portfolio-company financials, guest and staff records, health records) | `/development-company setup`, preset `regulated-data-platform` | GOVERNANCE.md joins the Definition of Done |
 | Feature or fix | A change to a product in the portfolio | That product's `team/INBOX.md` | Routed by the triage rules |
 
 ## Portfolio

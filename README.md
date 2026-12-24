@@ -115,7 +115,7 @@ agents or hooks or loosens a guardrail.
 
 | Preset | For | Adds |
 |---|---|---|
-| `regulated-data-platform` | Products that handle personal or regulated data in high-regulation sectors: insurance and benefits first, plus health care, finance, universities, government, and engineering and defense, through sector packs | A "Regulated data" section in `team/PRODUCT.md`; `team/GOVERNANCE.md` with classification, data contracts, lineage, control-total reconciliation, access and audit, model gates and generated-code rules, and extra Definition of Done items; a starter roadmap. Its health and insurance packs pair with the `health-insurance-data` skill |
+| `regulated-data-platform` | Products that handle personal or regulated data in high-regulation sectors: finance (private equity first) and hospitality, plus health care, universities, government, and engineering and defense, through sector packs | A "Regulated data" section in `team/PRODUCT.md`; `team/GOVERNANCE.md` with classification, data contracts, lineage, control-total reconciliation, access and audit, model gates and generated-code rules, and extra Definition of Done items; a starter roadmap |
 | `data-pipeline` | Batch or streaming lakehouse pipelines (for example Databricks, dbt, Spark) | `team/GOVERNANCE.md` with data contracts, column-level lineage, data-quality checks with quarantine and idempotent backfills, and extra Definition of Done items; setup questions on platform, sources, freshness and environments; a starter roadmap |
 | `ml-platform` | Products built on models: training, fine-tuning, compression, selection and serving | `team/GOVERNANCE.md` with training-data cards, model lineage, evaluation gates written before training, leaderboard selection (cheapest model that meets the threshold), quantization, pruning and distillation as new candidates, and serving with rollback; setup questions on tasks, data rights, compute and budget; a starter roadmap |
 | `web-app` | Web applications (pages, an API and a database) | No team files; starter roadmap, conventions (WCAG 2.2 AA, end-to-end tests, no live APIs in tests) and setup questions |
@@ -157,7 +157,7 @@ copies into your repo so you and the retro can tune it per project.
 | In the plugin (updates with the plugin) | In your repo (yours, changes every run) |
 |---|---|
 | `agents/`: the 13 specialists | `team/`: process, backlog, sprint board, reports, retros |
-| `skills/`: the `/development-company` command and 52 team skills | `CLAUDE.md`: product rules and the code-quality standard |
+| `skills/`: the `/development-company` command and 51 team skills | `CLAUDE.md`: product rules and the code-quality standard |
 | `hooks/` + `scripts/`: the safety hook | `.claude/settings.json`: enables the plugin; permissions |
 | `skills/development-company/templates/`: what setup copies, plus presets and the factory headquarters templates | `.cc-safety-net/`: the hook's policy and team rules |
 

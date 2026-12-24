@@ -5,7 +5,8 @@ lakehouse or warehouse fed from files, databases, APIs or event streams, and
 the tables, marts and extracts built on it (for example Databricks with Delta
 Lake, dbt, Spark, Airflow or Dagster). Lineage and data quality are on by
 default, so every table can say where its rows came from and whether they can
-be trusted.
+be trusted. Example uses: rolling up portfolio companies' general ledgers for a
+private equity firm, or a hospitality group's POS sales across locations.
 
 If the pipelines carry personal or regulated data (health, financial,
 payroll, anything under HIPAA, GLBA or GDPR), pick `regulated-data-platform`

@@ -140,4 +140,3 @@ The team's skills ship with the development-company plugin in `${CLAUDE_PLUGIN_R
 - `improve-codebase-architecture`: when the architecture review at backlog refinement (day 3).
 - `code-validation`: when filling the conventions' "Validation ladder" commands or deciding which rungs a ticket needs.
 - `ponytail`: when checking a design note isn't over-built.
-- `health-insurance-data`: when designing a parser, mapping or canonical model for eligibility, claims, remittance or pharmacy data (X12 834/837/835, NCPDP, carrier extracts).
