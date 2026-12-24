@@ -55,6 +55,7 @@ Then protect `main` on GitHub (require a pull request before merging). **Read
 | `/development-company status` | Board, blockers and "Needs you" items, without spawning agents |
 | `/development-company schedule` | Sets up the daily scheduled run |
 | `/development-company templates` | After a plugin update, shows what changed in the process templates |
+| `/development-company factory` | In a headquarters repo: sets up `factory/` the first time, then reads every product repo (read-only) and writes the weekly factory scorecard and report |
 
 If another command already uses the name, type `/development-company:development-company`.
 
@@ -106,6 +107,39 @@ If another command already uses the name, type `/development-company:development
 
 In a session they appear as `development-company:<role>`.
 
+## Presets
+
+Setup offers presets for kinds of product that need more than the base process.
+A preset swaps in fuller team files and offers starter answers; it never adds
+agents or hooks or loosens a guardrail.
+
+| Preset | For | Adds |
+|---|---|---|
+| `regulated-data-platform` | Products that handle personal or regulated data in high-regulation sectors: finance (distressed-loan private equity first) and hospitality, plus health care, universities, government, and engineering and defense, through sector packs | A "Regulated data" section in `team/PRODUCT.md`; `team/GOVERNANCE.md` with classification, data contracts, lineage, control-total reconciliation, access and audit, model gates and generated-code rules, and extra Definition of Done items; a starter roadmap |
+| `data-pipeline` | Batch or streaming lakehouse pipelines (for example Databricks, dbt, Spark) | `team/GOVERNANCE.md` with data contracts, column-level lineage, data-quality checks with quarantine and idempotent backfills, and extra Definition of Done items; setup questions on platform, sources, freshness and environments; a starter roadmap |
+| `ml-platform` | Products built on models: training, fine-tuning, compression, selection and serving | `team/GOVERNANCE.md` with training-data cards, model lineage, evaluation gates written before training, leaderboard selection (cheapest model that meets the threshold), quantization, pruning and distillation as new candidates, and serving with rollback; setup questions on tasks, data rights, compute and budget; a starter roadmap |
+| `web-app` | Web applications (pages, an API and a database) | No team files; starter roadmap, conventions (WCAG 2.2 AA, end-to-end tests, no live APIs in tests) and setup questions |
+
+Setup applies one preset at most. If a pipeline or model product handles personal or regulated data, pick `regulated-data-platform`: it covers lineage, data quality and model gates as well.
+
+## Running several products (the factory)
+
+One owner can run the team on several product repos as one business. Each
+product measures itself in `team/SCORECARD.md` at the end of every sprint
+(throughput, lead and cycle time, first-pass review and QA approval,
+validation-ladder pass rate, escaped defects, agent spawns per point, goal
+progress), from a Ticket log the scrum master keeps in `team/SPRINT.md`. A
+separate headquarters repo with `factory/` (run `/development-company factory`
+there) reads every product's team files each week without writing to them,
+rolls the numbers up in `factory/SCORECARD.md`, triages work requests in
+`factory/INTAKE.md`, proposes how to split usage between products, and writes a
+short weekly report that leads with the decisions only you can make. See
+[docs/GETTING_STARTED.md](docs/GETTING_STARTED.md#11-running-several-products-the-factory).
+[docs/HARNESS.md](docs/HARNESS.md) proposes a factory harness (not shipped yet)
+that would run the same team and gates across open-weight and foundation
+models, with several swarms working in parallel across your GPUs: one per
+product, per client delivery package and per R&D track.
+
 ## How a day works
 
 ```
@@ -124,9 +158,9 @@ copies into your repo so you and the retro can tune it per project.
 | In the plugin (updates with the plugin) | In your repo (yours, changes every run) |
 |---|---|
 | `agents/`: the 13 specialists | `team/`: process, backlog, sprint board, reports, retros |
-| `skills/`: the `/development-company` command and 48 team skills | `CLAUDE.md`: product rules and the code-quality standard |
+| `skills/`: the `/development-company` command and 51 team skills | `CLAUDE.md`: product rules and the code-quality standard |
 | `hooks/` + `scripts/`: the safety hook | `.claude/settings.json`: enables the plugin; permissions |
-| `skills/development-company/templates/`: what setup copies | `.cc-safety-net/`: the hook's policy and team rules |
+| `skills/development-company/templates/`: what setup copies, plus presets and the factory headquarters templates | `.cc-safety-net/`: the hook's policy and team rules |
 
 The safety hook only acts in repos that `/development-company setup` initialised (they have
 `.cc-safety-net/` or `team/TEAM.md`); it does nothing in your other projects.
@@ -135,8 +169,10 @@ The safety hook only acts in repos that `/development-company setup` initialised
 
 Each agent preloads a few skills and can load others on demand. Most are copied
 at a pinned commit from community repos (Addy Osmani, Matt Pocock,
-obra/superpowers, Anthropic, Trail of Bits, GitHub and others), plus two of our
-own. [`SKILLS.md`](SKILLS.md) lists each skill's source, pin, license, roles and
+obra/superpowers, Anthropic, Trail of Bits, GitHub and others), plus several of
+our own, including `code-validation` (the validation ladder every ticket climbs),
+`goal-scoping` (measurable goals and the per-sprint optimization loop) and
+`factory-operations` (the factory scorecard and how headquarters reads product repos). [`SKILLS.md`](SKILLS.md) lists each skill's source, pin, license, roles and
 our changes. A weekly research routine
 ([`maintainers/SKILL_RESEARCH_PROMPT.md`](maintainers/SKILL_RESEARCH_PROMPT.md))
 proposes changes as a PR; nothing changes until a maintainer merges it.
@@ -154,3 +190,7 @@ Code are trademarks of Anthropic.
 
 Bug reports, process ideas, skill feedback and pull requests are welcome. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Before a pull request, run `python3 scripts/check-kit.py` and
+`python3 tests/test_presets.py`; CI runs them with `claude plugin validate .`.
+Releases follow [maintainers/RELEASING.md](maintainers/RELEASING.md).

@@ -64,6 +64,9 @@ to the code your team writes.
 | Skill | Note |
 |---|---|
 | team-coding-principles | Own rewrite of ideas from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), which declares no license; no text copied |
+| code-validation | Own work |
+| goal-scoping | Own work |
+| factory-operations | Own work |
 | threat-modeling | Own rewrite of ideas from [anthropics/defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness); no text copied |
 
 ## Tools downloaded at run time (not redistributed)

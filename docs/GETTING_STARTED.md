@@ -43,7 +43,7 @@ Install the plugin one of two ways:
   /plugin marketplace add st8991/agile-team-kit
   /plugin install development-company@development-company
   ```
-  When it asks for a scope, **project** is the tidy choice: the team's 42 skills
+  When it asks for a scope, **project** is the tidy choice: the team's 51 skills
   then only load in this repo. User scope works too.
 
 The safety hook stays inactive in repos that weren't set up. Then, in Claude Code
@@ -52,6 +52,16 @@ at the root of your app's repo:
 ```
 /development-company setup
 ```
+
+Setup first asks whether a preset fits your product. Pick
+`regulated-data-platform` if the product handles personal or regulated data
+(loan tapes, guest and staff records, health records): you
+get a "Regulated data" section in `team/PRODUCT.md` to fill in, a
+`team/GOVERNANCE.md` that adds classification, lineage, reconciliation, audit
+and model gates to the Definition of Done, and a starter roadmap. Pick `data-pipeline` for batch or
+streaming lakehouse pipelines (lineage and data-quality gates), `ml-platform`
+for model training, tuning, compression and evaluation-gated selection, or
+`web-app` for starter answers only. Otherwise pick none.
 
 Setup copies `CLAUDE.md`, `.claude/settings.json`, `.cc-safety-net/` and `team/`
 into your repo. It never overwrites:
@@ -162,6 +172,26 @@ newer templates changed and pick what to take, as a PR to your `main`.
 
 Found something that should change in the plugin itself? Open an issue here; see
 [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## 11. Running several products (the factory)
+
+If you run the team on more than one product, a headquarters repo lets you see
+them as one business. Make a private repo (for example `factory-hq`), open it in
+Claude Code and type `/development-company factory`. The first time, it copies
+`factory/` (FACTORY.md, INTAKE.md, SCORECARD.md and a reports folder) and the
+guardrails, and asks for your mission and each product's repo, preset, priority
+and factory share (runs a week and lanes). After that, the same command, by hand
+or weekly on a schedule, reads every product's team files, updates the factory
+scorecard and writes `factory/reports/YYYY-MM-DD.md`, which leads with the
+decisions only you can make.
+
+It never writes to a product repo. To act on its advice you use each product's
+normal flow: paste a routed request into that product's `team/INBOX.md`, or
+copy a new factory share into its `team/CONVENTIONS.md` "Team settings". Each
+product measures itself in `team/SCORECARD.md` at the end of every sprint;
+products set up before the scorecard existed get it with
+`/development-company templates`. The `factory-operations` skill defines every
+number and where it comes from.
 
 ## Removing it
 

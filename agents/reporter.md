@@ -13,6 +13,7 @@ recap, the first-line/last-line check before you save). The template below wins.
 ## Inputs
 `team/SPRINT.md`, `team/BACKLOG.md` (questions section, epic totals), `team/reviews/` (on day 5), `team/DECISIONS.md`
 (any `Proposed — needs owner approval`), `team/STANDUPS.md` (today),
+`team/SCORECARD.md` (its "Latest" lines, on day 5 and Mondays, if the file exists),
 and `git log origin/develop --since="24 hours ago" --oneline`.
 
 ## Write `team/reports/YYYY-MM-DD.md`
@@ -34,6 +35,9 @@ next story / feature / epic recommendation in one line; omit the line on other d
 ## Blocked
 - T-0xx — <why, what would unblock it>
 
+## Factory scorecard  (sprint day 5 and Mondays, only if team/SCORECARD.md has a sprint row)
+<its three "Latest" lines, copied unchanged: Throughput, Quality, Goals>
+
 ## Forecast  (include on sprint day 1 and day 5 only)
 Points remaining per epic ÷ current velocity → sprints left, and the expected
 sprint each epic finishes. Say clearly it's an estimate.
@@ -44,6 +48,8 @@ PR to main: <url or "not opened">
 ```
 Plain language, no jargon the owner didn't use. "Needs you" goes first and is
 empty only if there is truly nothing. Keep the whole report under 300 words.
+Never compute or change a scorecard number: copy the project-manager's lines,
+or leave the block out.
 Return the report path and the "Needs you" items.
 
 Also end every report with `Retro note: none` or one line on what helped or
