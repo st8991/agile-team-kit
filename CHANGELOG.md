@@ -85,7 +85,8 @@
   release steps and rollback.
 - Proposal, not shipped: `docs/HARNESS.md` designs a factory harness, the
   engine of the owner's internal software factory, that runs the same team and
-  gates across open-weight and foundation models in two lanes (client delivery
+  gates across three model tiers (foundation, open-weight and custom internal
+  models, with a model registry and a promotion path for custom models) in two lanes (client delivery
   and R&D) (vLLM or SGLang behind a LiteLLM router with fixed role and lane
   aliases, no content-aware routing until it wins paired benchmark runs,
   several swarms at once with one worktree per agent, client delivery
