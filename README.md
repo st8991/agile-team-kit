@@ -136,8 +136,9 @@ rolls the numbers up in `factory/SCORECARD.md`, triages work requests in
 short weekly report that leads with the decisions only you can make. See
 [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md#11-running-several-products-the-factory).
 [docs/HARNESS.md](docs/HARNESS.md) proposes a factory harness (not shipped yet)
-that would run the same team and gates on self-hosted open-weight models, with
-agents working in parallel across your GPUs.
+that would run the same team and gates across open-weight and foundation
+models, with several swarms working in parallel across your GPUs: one per
+product, per client delivery package and per R&D track.
 
 ## How a day works
 

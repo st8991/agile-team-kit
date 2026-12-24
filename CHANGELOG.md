@@ -40,19 +40,20 @@
   GOVERNANCE.md covers lineage for indexes and models, model selection and
   compression.
 - regulated-data-platform preset is now sector-neutral, with sector packs
-  for finance (private equity), hospitality, health, higher education,
+  for finance (distressed-loan private equity), hospitality, health, higher education,
   government, and engineering and defense. Setup asks which apply; each pack
   adds data classes (PHI, education record, nonpublic personal information,
   deal confidential, CUI, ITAR technical data; cardholder data is never
   stored), tightens named GOVERNANCE.md sections and joins the Definition of
-  Done. Its examples and starter roadmap use private equity portfolio-company
-  financials and hospitality POS data. `docs/HARNESS.md` gains "Running in regulated environments".
+  Done. Its examples and starter roadmap use distressed-loan fund loan tapes
+  and servicer reports and hospitality POS data. `docs/HARNESS.md` gains "Running in regulated environments".
 
 - Factory operating layer, for one owner running the team on several product
   repos. New `/development-company factory` mode for a headquarters repo: the
   first run copies `factory/` (FACTORY.md with mission, services and the
   portfolio table; INTAKE.md with a request format and triage rules;
-  SCORECARD.md; a weekly report template) plus the guardrails; later runs read
+  SCORECARD.md; a weekly report template; `packages/` for client delivery
+  packages) plus the guardrails; later runs read
   every product's team files read-only, update the factory scorecard and
   portfolio health, triage intake, have the project-manager propose each
   product's share of the usage budget, and write a weekly report that leads
@@ -82,10 +83,13 @@
   pull request and push to `main`.
 - `maintainers/RELEASING.md`: semver rules, CHANGELOG format, release checks,
   release steps and rollback.
-- Proposal, not shipped: `docs/HARNESS.md` designs a factory harness that runs
-  the same team and gates on self-hosted open-weight models (vLLM or SGLang
-  behind a LiteLLM router, role-to-model routing by evaluation, swarms with one
-  worktree per agent, lineage for generated code, a factory benchmark and a
+- Proposal, not shipped: `docs/HARNESS.md` designs a factory harness, the
+  engine of the owner's internal software factory, that runs the same team and
+  gates across open-weight and foundation models in two lanes (client delivery
+  and R&D) (vLLM or SGLang behind a LiteLLM router with fixed role and lane
+  aliases, no content-aware routing until it wins paired benchmark runs,
+  several swarms at once with one worktree per agent, client delivery
+  packages, lineage for generated code, a factory benchmark and a
   phased migration with owner decisions), with a role-routing template in
   `templates/harness/MODELS.md` that setup does not copy. The `ml-platform`
   and `regulated-data-platform` presets now default to open-weight,
