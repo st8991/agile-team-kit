@@ -1,27 +1,62 @@
-# Factory harness: open-weight models, swarms and clusters
+# Factory harness: multi-model, multi-swarm orchestration
 
 Status: **Proposed — needs owner approval.** Nothing here ships in the plugin
 yet. The team still runs in Claude Code as the [README](../README.md)
 describes. This page is the design the owner approves or changes, phase by
 phase.
 
+The software factory is the firm's own internal tool, built into how the
+business works. It is not sold or hosted for anyone else. The harness is its
+engine: code generation plus orchestration across many models, open-weight and
+foundation (hosted) models alike, and across many swarms of agents at once. It
+serves two lanes of work, described under "What the factory is for": client
+delivery, where it builds each client's Databricks or Snowflake platform from
+a configurable delivery package, and R&D on the AI OS. Both lanes run the same
+team, gates and lineage.
+
 Today the scrum master and the 13 specialists run inside Claude Code, which is
 built for Anthropic's Claude models. Anthropic's gateway documentation says it
 does not support routing Claude Code to non-Claude models through any gateway
-([LLM gateway](https://code.claude.com/docs/en/llm-gateway)). So a team on
-open-weight models needs its own runtime. The harness is that layer: it serves
-the models, picks one per role, runs agents in parallel and records which model
-wrote which change. The team files, gates and guardrails stay as they are.
+([LLM gateway](https://code.claude.com/docs/en/llm-gateway)). So a team that
+mixes open-weight and foundation models needs its own runtime. The harness is
+that layer: it serves the open-weight models, connects the hosted ones, picks a
+model per role and lane, runs swarms in parallel and records which model wrote
+which change. Claude Code can stay one runtime among several for the roles
+that run on Claude. The team files, gates and guardrails stay as they are.
+
+## What the factory is for
+
+| Lane | Work | Models allowed | Data allowed | How it is configured |
+|---|---|---|---|---|
+| Client delivery | Databricks and Snowflake builds for clients: ingestion pipelines, dbt or Delta Live Tables models, data contracts, quality checks, lineage, migrations, CI and docs | Open-weight by default; a foundation model only where the client's contract allows it | Synthetic data, schemas and metadata in the factory; client data stays in the client's own environment and never enters a prompt unless the contract says so | A delivery package per client (below) |
+| R&D on the AI OS | The AI OS itself and this harness: model serving, tuning, compression, indexing, workflow and lineage components | Open-weight and foundation models, by role | Synthetic data only | The AI OS product repo, preset `regulated-data-platform` or `ml-platform` |
+| Own products | The owner's other products | By role, per product's "Model overrides" | Per product | That product's repo and preset |
+
+**Delivery packages.** A package is a preset plus one configuration file per
+client, kept in the headquarters repo as `factory/packages/<client>.md`. It
+names the platform (Databricks with Unity Catalog, or Snowflake), the preset
+(`data-pipeline`, plus `regulated-data-platform` and its sector packs where the
+client's data needs them), environments and CI, the deliverables and their
+acceptance tests, the model policy for that client (which aliases and lanes
+may run), and the client's own rules on data and access. A request in
+`factory/INTAKE.md` picks a package; setup runs the preset with the package's
+answers, so every client build starts from the same tested process with only
+the differences written down. Reusable parts (pipeline templates, tests, docs)
+improve in one place and flow to every later package.
 
 ## Goals and non-goals
 
 Goals:
-- Run every agent role on self-hosted open-weight models on the owner's GPUs,
-  behind one OpenAI-compatible endpoint.
-- Choose each role's model by evaluation: the cheapest model that passes the
-  role's threshold, with fallbacks.
-- Run many agents at once (a **swarm**) on one or more GPU nodes (a
-  **cluster**) without weakening review, QA, the integrator or owner-only `main`.
+- Run each agent role on the cheapest model that passes its threshold:
+  self-hosted open-weight models on the owner's GPUs first, foundation models
+  where the lane's policy allows, all behind one OpenAI-compatible endpoint.
+- Choose each role's model by evaluation, with fallbacks.
+- Run several **swarms** at once (one per product, client package or R&D
+  track) on one or more GPU nodes (a **cluster**), each with its own lane,
+  quota and model policy, without weakening review, QA, the integrator or
+  owner-only `main`.
+- Turn client delivery into configurable packages, so each new client build
+  reuses the factory's tested process.
 - Record lineage for every generated change.
 
 Non-goals:
@@ -30,7 +65,7 @@ Non-goals:
 - Agents spawning agents. One orchestrator spawns; agents report back.
 - Training a coding model from scratch. Fine-tuning adapters on factory data is
   a later, separate decision.
-- Hosting models for outside customers.
+- Hosting models for outside customers, or selling the factory as a product.
 
 ```
 team files (team-state) ─► orchestrator ─► task queue ─► workers (one worktree each, sandboxed)
@@ -41,26 +76,40 @@ team files (team-state) ─► orchestrator ─► task queue ─► workers (on
                          lineage ledger ◄── every run
 ```
 
+Several swarms share one gateway and cluster; a scheduler above them hands out
+GPU time and hosted-model budget by each product's or package's factory share.
+
 ## Model gateway
 
 | Layer | Proposal | License (checked 2026-12-23) |
 |---|---|---|
 | Serving | vLLM by default; SGLang where it benchmarks faster for a model. Both expose an OpenAI-compatible API with tool calling | vLLM Apache-2.0; SGLang Apache-2.0 |
 | Router | LiteLLM proxy: one endpoint, one alias per model tier, a key and budget per role, retries and fallbacks, request logs to the lineage ledger | MIT, except its `enterprise/` folder, which has its own commercial license. Use only the MIT part |
-| Hosted models | Off. Allowed per role only by owner decision; for regulated data, only with a signed BAA | — |
+| Foundation models | Hosted models (for example Claude, GPT or Gemini) connected as router providers behind the same aliases. Allowed per lane and per role by owner decision; in the client lane only where the client's contract allows; never for regulated data without the client's written agreement (a signed BAA for PHI) | Each provider's terms reviewed before use |
 
-Agents call aliases (`coder-large`, `general-large`, `small`), never a raw
-model name, so a swap is one line in the router config and `MODELS.md`. Each
+Agents call aliases (`coder-large`, `general-large`, `small`,
+`foundation-large`), never a raw model name, so a swap is one line in the router config and `MODELS.md`. Each
 server pins its weights by revision and checksum and its engine by version.
 Tool-call parsing differs by model family and engine flag (check per model);
 the benchmark catches a broken parser before a role goes live.
 
 ## Role-to-model routing
 
+**Fixed routing first.** The one controlled study found compared content-aware
+routers (RouteLLM, the LiteLLM Router, vLLM Semantic Router and Aurelio) with a
+fixed mid-tier model, and the fixed model usually matched or beat them; the
+LiteLLM router sent nearly everything to the cheapest tier. Coding benchmarks
+were out of scope and samples were small
+([arXiv 2608.14641](https://arxiv.org/html/2608.14641v1)). So the harness maps
+each role and lane to a fixed alias and does no automatic content routing. A
+smarter router goes live only after it beats fixed routing in paired runs on
+the factory benchmark.
+
 The harness reads a routing file, templated in
 [`MODELS.md`](../skills/development-company/templates/harness/MODELS.md) (in a
 headquarters repo it would live at `factory/MODELS.md`): one row per role with
-model alias, endpoint, fallback, evaluation threshold and status (`proposed`,
+model alias, endpoint, fallback, evaluation threshold and status, plus a lane
+policy saying which aliases each lane may use (`proposed`,
 `shadow`, `live`, `retired`). A product's "Model overrides" line in
 `team/CONVENTIONS.md` still wins for that product, as today.
 
@@ -71,8 +120,8 @@ baseline (today's Claude team on the same benchmark), a target and guardrails
 (escaped defects and first-pass review must not get worse). For builder roles
 the pass test is the `code-validation` ladder: a task passes only when its
 Ladder line has no `fail` and no `missing`. Fallback order: the next model on
-the role's leaderboard, then a hosted model if the owner approved one for that
-role, then the ticket goes Blocked.
+the role's leaderboard, then a foundation model if the owner approved one for that
+role and the lane allows it, then the ticket goes Blocked.
 
 ## Agent runtime
 
@@ -95,6 +144,11 @@ out of the first bake-off.
 
 ## Swarm orchestration
 
+- **Many swarms, one process.** Each product, client package or R&D track runs
+  its own swarm with its own team files, queue partition, worktrees and
+  credentials. A scheduler above the swarms shares GPU time and hosted-model
+  budget by factory share and never lets one swarm read another's context, so
+  no client's code or data reaches another client's swarm.
 - **The team files stay the shared state.** The orchestrator follows
   `team/TEAM.md` as the scrum master does: it reads `team/SPRINT.md`,
   `team/BACKLOG.md` and `team/DECISIONS.md` on `team-state`, and it alone
@@ -221,6 +275,10 @@ Every step reverses by setting a role's status back in `MODELS.md`.
   by ticket, rerun the benchmark on every change.
 - **Licenses.** Model licenses vary (Apache-2.0, MIT, custom terms with use
   limits).
+- **Client confidentiality.** Several client swarms on one cluster could leak
+  context between clients. Each swarm gets its own credentials, worktrees,
+  queue partition and prompt history, and the lineage ledger records which
+  swarm ran each job.
 - **Process drift.** A second orchestrator could drift from `TEAM.md`. The
   harness reads the one process file instead of copying it.
 
@@ -232,7 +290,9 @@ Every step reverses by setting a role's status back in `MODELS.md`.
 | D2 | Serving and routing stack | vLLM and LiteLLM (MIT part only); SGLang where faster |
 | D3 | Agent runtime | Bake-off: OpenHands for builders, OpenCode for reading roles; keep one if it passes all |
 | D4 | Move a role `proposed` → `shadow` → `live` | By its `MODELS.md` threshold, one role at a time, two sprints in shadow |
-| D5 | Hosted fallback | None by default; per role by decision; a signed BAA before any regulated data reaches one |
+| D5 | Foundation models | R&D lane and own products: allowed per role by decision. Client lane: only where the client's contract allows. Regulated data: never without the client's written agreement (a signed BAA for PHI) |
 | D6 | Scale-out platform when a second node is needed | Decide then: Kubernetes or Ray |
 | D7 | Model licenses allowed | Apache-2.0 and MIT first; others case by case |
 | D8 | Retire Claude Code for daily runs | Only after phase 3 holds for a full sprint with no guardrail broken |
+| D9 | First client delivery package | Databricks and Snowflake pipeline builds on the `data-pipeline` preset, one package file per client |
+| D10 | Content-aware routing | Off; fixed role and lane aliases until a router wins paired runs on the factory benchmark |

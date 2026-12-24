@@ -17,9 +17,13 @@ Rules:
   a baseline (today's Claude team on the same benchmark), as `goal-scoping`
   describes. Guardrails for every role: escaped defects and first-pass review
   on the factory scorecard must not get worse.
-- Fallback order: the listed fallback alias, then a hosted model only where
-  the owner approved one for that role (a signed BAA first if the product
-  handles regulated data), then the ticket goes Blocked.
+- Fixed routing: each role and lane maps to one alias. No automatic content
+  routing until a router beats fixed routing in paired benchmark runs (see
+  "Role-to-model routing" in the harness design).
+- Fallback order: the listed fallback alias, then a foundation model only
+  where the owner approved one for that role and the lane allows it (the
+  client's written agreement first, and a signed BAA for PHI, if the work
+  touches regulated data), then the ticket goes Blocked.
 - A product's "Model overrides" line in `team/CONVENTIONS.md` wins for that
   product.
 
@@ -42,6 +46,14 @@ Rules:
 | integrator | coder-medium | `<gateway>/v1` | coder-large | Replayed merges: merges only with every approval on the same head sha, pushes only allowed refs, 100% | proposed |
 | reporter | small | `<gateway>/v1` | general-large | Replayed days: every "Needs you" item carried, no fact absent from the team files, 100% | proposed |
 
+## Lane policy
+
+| Lane | Aliases allowed | Foundation models | Notes |
+|---|---|---|---|
+| client delivery | coder-large, general-large, coder-medium, small | Only where the client's package allows | Client data never in prompts unless the contract says so |
+| R&D (AI OS) | all | Allowed per role by owner decision | Synthetic data only |
+| own products | all | Per product's "Model overrides" | |
+
 ## Model aliases
 
 The router maps each alias to one served model. Candidates are examples to
@@ -54,6 +66,7 @@ before serving it.
 | general-large | Large open-weight instruct or reasoning models, e.g. gpt-oss-120b or the families above | `<…>` | `<…>` | `<…>` |
 | coder-medium | Mid-size coding models that fit one GPU, e.g. 20–35B-class coders | `<…>` | `<…>` | `<…>` |
 | small | Small instruct models for summaries, e.g. gpt-oss-20b-class | `<…>` | `<…>` | `<…>` |
+| foundation-large | Hosted foundation models, e.g. Claude, GPT or Gemini | `<provider, through the router>` | `<model version>` | `<terms reviewed: yes / no>` |
 
 ## Change log
 

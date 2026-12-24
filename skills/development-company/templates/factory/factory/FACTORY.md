@@ -19,7 +19,9 @@ table).
 | Service | For | Setup | Notes |
 |---|---|---|---|
 | New product | An idea with a vision and an owner | A new repo, `/development-company setup` (preset none) | Owner-only: a new repo |
-| Regulated data product | Personal or regulated data (portfolio-company financials, guest and staff records, health records) | `/development-company setup`, preset `regulated-data-platform` | GOVERNANCE.md joins the Definition of Done |
+| Client data platform build | A client's Databricks or Snowflake platform: pipelines, models, quality checks, lineage | A delivery package in `factory/packages/<client>.md`: preset `data-pipeline` (plus `regulated-data-platform` where needed) with the client's answers | Client data stays in the client's environment; foundation models only where the package allows |
+| R&D track | Work on the firm's own R&D product (for example the AI OS) or the factory harness | That product's repo and preset | Synthetic data only |
+| Regulated data product | Personal or regulated data (loan tapes, guest and staff records, health records) | `/development-company setup`, preset `regulated-data-platform` | GOVERNANCE.md joins the Definition of Done |
 | Feature or fix | A change to a product in the portfolio | That product's `team/INBOX.md` | Routed by the triage rules |
 
 ## Portfolio
