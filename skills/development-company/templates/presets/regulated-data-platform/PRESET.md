@@ -1,13 +1,14 @@
 # Preset: regulated data platform
 
 For products that ingest, store, transform or model **personal or regulated
-data** in high-regulation settings: finance (private equity first),
+data** in high-regulation settings: finance (distressed-loan private equity first),
 hospitality, health care, universities, government, and engineering and
 defense. The base rules here apply to every sector; **sector packs** (below)
 add each sector's data classes, rules and operating limits on top. The
-examples use the first customers' data: a boutique private equity firm's
-portfolio-company financials (general ledgers, trial balances, P&L and KPIs
-from companies with different charts of accounts) and a hospitality group's
+examples use the first customers' data: a boutique distressed-loan fund's
+loan tapes (each seller's spreadsheet of every loan in a pool, in its own
+layout), the loan files behind them, monthly servicer remittance reports and
+bank statements, and a hospitality group's
 Toast POS sales, catering and event bookings, labor and tips, and inventory
 across locations; change them for other data.
 
@@ -48,7 +49,7 @@ names, and its rules join the Definition of Done.
 | Pack | Rules | Data classes | Tightens in GOVERNANCE.md | Operating limits |
 |---|---|---|---|---|
 | health | HIPAA Privacy and Security Rules; 42 CFR Part 2 for substance use disorder treatment records | `PHI` | Classification (Part 2 records tagged apart); Access, de-identification and audit (minimum necessary, HIPAA de-identification); Models (de-identified training data) | A signed BAA before any vendor or hosted service touches PHI; Part 2 records stay segmented |
-| finance | SEC Regulation S-P for registered investment advisers (as amended in 2024: a written incident response program, notice to affected individuals within 30 days of discovering unauthorized access to sensitive customer information, service-provider oversight); the GLBA Safeguards Rule for firms under the FTC (a named qualified individual, encryption, MFA, FTC notice within 30 days of a notification event affecting 500 or more consumers); LP agreements, side letters and NDAs for fund, LP and deal confidentiality; SOX controls where a portfolio company reports under SOX | `nonpublic personal information`, `deal confidential` (portfolio-company financials, LP identities, deal terms) | Access, de-identification and audit (MFA, encryption, audit; access per fund and per portfolio company); Reconciliation (tie-outs to trial balances and bank statements); Generated code (reviewed, evidenced changes to reporting logic and chart-of-accounts mappings) | Each fund's and portfolio company's data is walled off by role; `deal confidential` data trains or tunes no model shared across clients without an owner decision; the notice clock starts at discovery |
+| finance | SEC Regulation S-P for registered investment advisers (as amended in 2024: a written incident response program, notice to affected individuals within 30 days of discovering unauthorized access to sensitive customer information, service-provider oversight); the GLBA Safeguards Rule for firms under the FTC (a named qualified individual, encryption, MFA, FTC notice within 30 days of a notification event affecting 500 or more consumers); the CFPB's Regulation F (Fair Debt Collection Practices Act) where consumer loans are collected, including no suits over time-barred debt; LP agreements, side letters, NDAs and loan sale agreements for fund, LP, seller and deal confidentiality | `nonpublic personal information` (borrower names, contact details, balances, payment histories), `deal confidential` (loan tapes, bid prices, LP identities, deal terms) | Classification (borrower fields tagged on every tape); Access, de-identification and audit (MFA, encryption, audit; access per fund and per pool; borrower fields masked by default); Reconciliation (tape loan count and unpaid principal balance to the purchase agreement; each servicer remittance rolled forward loan by loan, beginning balance less payments and charge-offs equals ending balance; remittances to bank deposits); Generated code (reviewed, evidenced changes to tape mappings and roll-forward logic) | Each fund's and pool's data is walled off by role; each loan carries its statute-of-limitations date, and the product flags loans near or past it before any collection step; `deal confidential` data trains or tunes no model shared across clients without an owner decision; the notice clock starts at discovery |
 | hospitality | PCI DSS v4.0.1: card data stays with the processor (for example Toast), so the product never stores card numbers, track data or security codes, only processor tokens; state privacy laws for guest and employee personal data (the owner lists the states; for example Illinois BIPA for a biometric time clock); state wage, hour and tip rules for labor data | `personal` (guests, employees), `cardholder data` (never stored) | Classification (no field may hold `cardholder data`); Access, de-identification and audit (pay and tips only for payroll roles; guest contact data used only for the purpose collected); Reconciliation (POS sales to processor deposits and the general ledger, per location and roll-up) | Integrations read POS and processor APIs and exports with tokens only, keeping the product out of cardholder-data scope; guest marketing only with the guest's consent |
 | higher education | FERPA school-official exception: the product performs a function staff would otherwise do, is under the school's direct control for the records, uses them only for that purpose and does not redisclose them, and meets the school's annual-notice criteria for school officials | `education record` | Classification; Access, de-identification and audit (purpose limits, no redisclosure); Models (no training beyond the school's purpose) | Runs under the school's direct control; its contract names the purpose |
 | government | FedRAMP for cloud services to federal agencies; the FedRAMP 20x self-hosted options are still in development, so check status before relying on them | `CUI` where data is marked, plus the agency's own classes | Access, de-identification and audit (its "Secrets and keys" rule: FIPS-validated crypto) | Deploys inside the agency's authorized boundary or an authorized cloud |
@@ -76,11 +77,12 @@ trustworthy.
    checksum, records where it came from, and reconciles control totals (record
    counts, amount sums) before anything loads. A mismatch quarantines the file.
 4. **Parsers and canonical model:** one parser per source format into one
-   versioned canonical model (for example a standard chart of accounts every
-   portfolio company maps to, or one sales, labor and inventory model that
+   versioned canonical model (for example one loan-level record every seller's
+   tape and servicer report maps to, or one sales, labor and inventory model that
    rolls every location up). Start with the source the first customer sends.
 5. **Data truth:** quality rules per contract, a reconciliation report per
-   load (for example tie-outs to the trial balance and bank statements, or POS
+   load (for example tape totals to the purchase agreement, servicer remittances
+   to bank deposits, or POS
    sales to processor deposits), quarantine and replay from the unchanged
    source file.
 6. **Indexing of external sources:** incremental, checksum-based indexes over
@@ -93,13 +95,13 @@ trustworthy.
 7. **Workflow development:** pipelines and workflows defined as versioned specs,
    tested on synthetic data with the validation ladder, and deployed through a
    reviewed ticket; every run emits lineage. Onboarding a new source is one such
-   workflow: a model proposes a mapping (for example a new portfolio
-   company's chart of accounts to the standard chart), a person approves it, a
+   workflow: a model proposes a mapping (for example a new seller's
+   loan tape to the standard loan model), a person approves it, a
    generator turns the approved mapping spec into code, and that code reaches
    the product only through a ticket.
 8. **Model tuning:** fine-tuning of open-weight base models, self-hosted in the
    approved environment (LoRA or QLoRA adapters first, full fine-tunes
-   by ADR) and hyperparameter search for the product's tasks (chart-of-accounts
+   by ADR) and hyperparameter search for the product's tasks (loan tape
    mapping proposals, field extraction, classification). Each run records its
    config, code version and the lineage of its de-identified training data,
    on GPU where the owner has approved one.
@@ -149,8 +151,8 @@ trustworthy.
 
 Kickoff. First propose goals from PRODUCT.md (goal-scoping skill): for example
 lineage coverage (share of output columns traced to a source column; target
-100%), time to onboard a new source (such as a new portfolio company's general
-ledger, or a new location's Toast data) to a reconciled load, bytes re-read
+100%), time to onboard a new source (such as a new seller's loan tape,
+or a new location's Toast data) to a reconciled load, bytes re-read
 by an incremental re-index against bytes changed, and cost per 1,000 records at
 the accuracy threshold for each model task. Mark targets I haven't given as
 proposed and ask me. Then turn the Roadmap in CLAUDE.md into stories. Sprint 1

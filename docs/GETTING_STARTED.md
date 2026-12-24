@@ -55,7 +55,7 @@ at the root of your app's repo:
 
 Setup first asks whether a preset fits your product. Pick
 `regulated-data-platform` if the product handles personal or regulated data
-(portfolio-company financials, guest and staff records, health records): you
+(loan tapes, guest and staff records, health records): you
 get a "Regulated data" section in `team/PRODUCT.md` to fill in, a
 `team/GOVERNANCE.md` that adds classification, lineage, reconciliation, audit
 and model gates to the Definition of Done, and a starter roadmap. Pick `data-pipeline` for batch or
