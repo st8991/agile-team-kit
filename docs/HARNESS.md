@@ -45,6 +45,30 @@ answers, so every client build starts from the same tested process with only
 the differences written down. Reusable parts (pipeline templates, tests, docs)
 improve in one place and flow to every later package.
 
+## Where the factory fits in the firm's plan
+
+The owner's firm grows in stages, and the factory is the tool every stage
+runs on:
+
+1. **Consult and deploy foundation models** for small and mid-size
+   businesses, led by Databricks and Snowflake work. The factory's client
+   delivery lane serves this stage.
+2. **Build the factory** itself: this harness and the kit's team process.
+3. **Use the factory to build the AI OS,** deployed inside the firm first.
+   The factory's R&D lane serves this stage.
+4. **Train the firm's own models in the AI OS,** and feed them back into the
+   factory as its custom model tier.
+5. **Deploy specialized trained models for business workflows** that run at
+   the same time, each isolated, with a shared lineage and audit view and
+   recorded hand-offs between models.
+6. **Sell both products and integrate them at clients** through forward
+   deployment, once the owner judges the factory and the AI OS proven (for
+   example, inside the firm and on two or more client workflows).
+
+Agents and swarms should read a request in light of this order: work for an
+earlier stage comes before work that only pays off at a later one, unless the
+owner says otherwise.
+
 ## Goals and non-goals
 
 Goals:
