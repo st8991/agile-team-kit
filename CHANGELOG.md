@@ -2,6 +2,15 @@
 
 ## 0.3.0 · 2026-12-23
 
+- New template `team/DEV_RULES.md`: owner rules (no AI attribution, hard rules
+  in hooks and CI rather than prose, lessons turned into code first), plan
+  review in a fixed order (product, design, architecture last), the side-bug
+  ledger, a reflect step whose lessons need owner approval, a UI checklist with
+  named design moves and button feedback, and a 20-row security checklist.
+  The scrum master pastes it into the same prompts as the conventions.
+- `team/FINDINGS.md` entries carry a key and a `seen` count: repeats bump the
+  count instead of adding lines, and the product-manager triages open entries
+  at backlog refinement, highest count first.
 - New setup preset `regulated-data-platform`, for products that handle personal
   or regulated data. `/development-company setup` now asks whether a preset
   fits. The preset swaps in a `team/PRODUCT.md` with a "Regulated data" section,

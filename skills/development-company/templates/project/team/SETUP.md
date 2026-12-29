@@ -17,6 +17,7 @@ team/                     The team's shared memory — lives in git
   BACKLOG.md  SPRINT.md  DECISIONS.md  CONVENTIONS.md  STANDUPS.md  FINDINGS.md
   SCORECARD.md            how the team is doing, one row per sprint
   STRATEGY.md  SECURITY.md  UX.md  DATA.md  DEVOPS.md   role notes
+  DEV_RULES.md            owner rules, UI and security checklists
   reports/                ← YOU read one report a day here
   product-sync/           ← YOU answer the Monday product sync here
   reviews/  retros/  sprints/  ux/  data/  security/
