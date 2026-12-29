@@ -52,6 +52,12 @@ asking you. Example:
 - Leave code you touch a little cleaner, but never refactor outside the ticket's scope;
   log it in team/FINDINGS.md instead.
 
+## Development rules
+
+`team/DEV_RULES.md` holds the owner rules every agent follows: no AI attribution,
+hard rules enforced in hooks and CI, lessons turned into code first, plan review
+order, the side-bug ledger, the UI checklist and the security checklist.
+
 ## Team skills
 
 The team's agents and skills ship with the **development-company** Claude Code plugin

@@ -60,7 +60,9 @@ the model from today's plan. Spawn agents directly from this session; agents do 
 other agents. Paste the current `team/CONVENTIONS.md` into every developer,
 devops-engineer, code-reviewer, specialist, qa-engineer and integrator prompt (ticket branches are cut from
 `develop`, which may not have the latest team files yet). If `team/GOVERNANCE.md`
-exists (the data presets add it), paste it into the same prompts. That keeps the chain
+exists (the data presets add it), paste it into the same prompts. Paste `team/DEV_RULES.md`
+(owner rules, plan review order, side-bug ledger, UI checklist, security checklist) into
+the same prompts and into every tech-lead, ux-designer and security-engineer prompt. That keeps the chain
 of command one level deep and reliable.
 
 ## Git model
@@ -150,7 +152,9 @@ design review: an ADR with options considered and fitness functions). Every run:
      can't answer from PRODUCT.md/INBOX.md, it becomes a "Needs you" question.
    - **Findings:** agents end their reports with a `Findings:` line for bugs,
      risks or tech debt spotted outside their ticket. You copy each into
-     `team/FINDINGS.md` (date, who, what, where). Never fixed in the current ticket.
+     `team/FINDINGS.md` (date, who, key, what, where). The key is short: where plus
+     what. If the key is already there, bump its `seen` count and add the ticket
+     instead of a new line. Never fixed in the current ticket.
    - **Ticket log:** each ticket has one row in the Ticket log in
      `team/SPRINT.md` from the moment it goes In Progress: started, merged and
      accepted dates, send-backs from review, specialist review and QA, QA's
@@ -241,7 +245,7 @@ A sprint is 5 daily runs. On top of the daily loop:
 |---|---|---|---|
 | 1 | Sprint planning | project-manager → tech-lead design review | Committed stories, board, sprint goal |
 | Every Monday | **Strategy review**, then **weekly product sync** | ceo → product-manager → owner | `team/product-sync/YYYY-MM-DD.md`; owner decisions applied next run |
-| 3 | **Backlog refinement** | product-manager grooms (+ ux-designer / data-scientist criteria) → **estimation round**; security-engineer runs the dependency audit; devops-engineer runs the CI health review | Next sprint's stories Ready; audit logged in team/SECURITY.md, CI health in team/DEVOPS.md |
+| 3 | **Backlog refinement** | product-manager grooms (+ ux-designer / data-scientist criteria) → **estimation round**; product-manager (+ tech-lead for anything structural) triages open `team/FINDINGS.md` entries into fix now, later or won't fix, highest `seen` first; fix-now entries become their own small stories; security-engineer runs the dependency audit; devops-engineer runs the CI health review | Next sprint's stories Ready; audit logged in team/SECURITY.md, CI health in team/DEVOPS.md |
 | 5 | **Sprint review (demo) and goal check** | qa-engineer + product-manager (+ ux-designer walks the UI stories) → reporter | `team/reviews/sprint-NN.md`; goal check logged in BACKLOG.md |
 | 5 | **Retrospective** | project-manager, from data | Retro + proposed process changes |
 
